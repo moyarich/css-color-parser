@@ -1,6 +1,6 @@
 {
   "name": "@moyarich/css-color-parser",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Framework-agnostic CSS color parsing and extraction utilities.",
   "license": "MIT",
   "type": "module",
