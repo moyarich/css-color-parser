@@ -75,6 +75,6 @@
   },
   "author": "Moya Richards",
   "engines": {
-    "node": ">=22"
+    "node": ">=24"
   }
 }
