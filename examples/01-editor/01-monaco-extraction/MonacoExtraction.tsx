@@ -1,10 +1,9 @@
 import { useRef, useState } from "react";
 import {
-  extractCssColors,
   formatCssColor,
   type CssColorMatch,
 } from "@moyarich/css-color-parser";
-import { CssColorEditor } from "@moyarich/css-color-parser-monaco";
+import { CssColorEditor, extractMonacoCssColors } from "@moyarich/css-color-parser-monaco";
 import type { editor } from "monaco-editor";
 
 export default function MonacoExtraction({
@@ -16,7 +15,7 @@ export default function MonacoExtraction({
 }) {
   const editorRef = useRef<editor.IStandaloneCodeEditor | null>(null);
   const [matches, setMatches] = useState<CssColorMatch[]>(() =>
-    extractCssColors(source),
+    extractMonacoCssColors(source),
   );
 
   const reveal = (match: CssColorMatch) => {
@@ -59,7 +58,7 @@ export default function MonacoExtraction({
             editorRef.current = instance;
           }}
           onChange={(value) => {
-            setMatches(extractCssColors(value ?? ""));
+            setMatches(extractMonacoCssColors(value ?? ""));
           }}
           options={{
             automaticLayout: true,
