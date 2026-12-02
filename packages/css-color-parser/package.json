@@ -9,9 +9,14 @@
   "types": "./dist/index.d.ts",
   "exports": {
     ".": {
-      "types": "./dist/index.d.ts",
-      "import": "./dist/index.js",
-      "require": "./dist/index.cjs"
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
     }
   },
   "files": [
@@ -39,7 +44,8 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/moyarich/css-color-parser.git"
+    "url": "git+https://github.com/moyarich/css-color-parser.git",
+    "directory": "packages/css-color-parser"
   },
   "bugs": {
     "url": "https://github.com/moyarich/css-color-parser/issues"
@@ -66,5 +72,9 @@
   "dependencies": {
     "color-bits": "^1.2.0",
     "@moyarich/css-expand-collapse": "^0.1.1"
+  },
+  "author": "Moya Richards",
+  "engines": {
+    "node": ">=24"
   }
 }

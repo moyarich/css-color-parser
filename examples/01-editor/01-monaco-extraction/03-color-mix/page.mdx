@@ -4,7 +4,7 @@ label: "Color Mix"
 group: "Editor"
 eyebrow: "Editor integration"
 title: "Color Mix"
-description: "Weights, alpha, interpolation spaces, and hue modes."
+description: "Weights, alpha, interpolation spaces, hue modes, and CSS variables."
 toc: true
 ---
 
@@ -21,5 +21,7 @@ import sourceCode from "./source.ts?raw";
 ## Extraction behavior
 
 The live result is produced from the same editable Monaco model used by `provideDocumentColors()`.
+
+Custom properties are resolved using document-local declarations (last declaration wins), not the full CSS cascade. Edit `--primary` or `--secondary` to update the variable mix.
 
 </ExamplePage>

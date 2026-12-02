@@ -2,6 +2,17 @@ import { extractCssColors, formatCssColor } from "@moyarich/css-color-parser";
 import type { Monaco } from "@monaco-editor/react";
 import type { editor, languages } from "monaco-editor";
 
+// Resolve document-local declarations using a flat, last-declaration-wins map.
+// This is not a full CSS cascade or selector evaluator.
+export function extractMonacoCssColors(source: string) {
+  const customProperties: Record<string, string> = Object.create(null);
+  const css = source.replace(/\/\*[\s\S]*?\*\//g, " ");
+  for (const match of css.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+)(?=;|}|$)/g)) {
+    customProperties[match[1]] = match[2].trim().replace(/\s*!important\s*$/i, "");
+  }
+  return extractCssColors(source, { customProperties });
+}
+
 const providers = new WeakMap<object, { dispose(): void }>();
 
 export function registerCssColorProvider(monaco: Monaco) {
@@ -19,7 +30,7 @@ export function registerCssColorProvider(monaco: Monaco) {
 
   const provider = monaco.languages.registerColorProvider("css", {
     provideDocumentColors(model: editor.ITextModel) {
-      return extractCssColors(model.getValue()).map((match) => {
+      return extractMonacoCssColors(model.getValue()).map((match) => {
         const start = model.getPositionAt(match.start);
         const end = model.getPositionAt(match.end);
 
