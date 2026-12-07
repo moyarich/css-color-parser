@@ -8,7 +8,9 @@ export function extractMonacoCssColors(source: string) {
   const customProperties: Record<string, string> = Object.create(null);
   const css = source.replace(/\/\*[\s\S]*?\*\//g, " ");
   for (const match of css.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+)(?=;|}|$)/g)) {
-    customProperties[match[1]] = match[2].trim().replace(/\s*!important\s*$/i, "");
+    customProperties[match[1]] = match[2]
+      .trim()
+      .replace(/\s*!important\s*$/i, "");
   }
   return extractCssColors(source, { customProperties });
 }

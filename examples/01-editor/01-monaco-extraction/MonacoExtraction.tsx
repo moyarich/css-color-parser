@@ -1,9 +1,9 @@
 import { useRef, useState } from "react";
+import { formatCssColor, type CssColorMatch } from "@moyarich/css-color-parser";
 import {
-  formatCssColor,
-  type CssColorMatch,
-} from "@moyarich/css-color-parser";
-import { CssColorEditor, extractMonacoCssColors } from "@moyarich/css-color-parser-monaco";
+  CssColorEditor,
+  extractMonacoCssColors,
+} from "@moyarich/css-color-parser-monaco";
 import type { editor } from "monaco-editor";
 
 export default function MonacoExtraction({

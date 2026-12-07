@@ -1,4 +1,7 @@
-export { extractMonacoCssColors, registerCssColorProvider } from "./cssColorProvider";
+export {
+  extractMonacoCssColors,
+  registerCssColorProvider,
+} from "./cssColorProvider";
 
 export {
   CssColorEditor,
