@@ -17,7 +17,8 @@ on:
         default: all
         options:
           - all
-          - packages/example
+          - packages/css-color-parser
+          - packages/css-color-parser-monaco
       target-branch:
         description: Release target branch
         required: true
