@@ -8,6 +8,7 @@ import "@moyarich/moyaforge-monaco/styles.css";
 import "@moyarich/moyaforge-ui/components/PreviewCodeEditor/styles.css";
 import "@moyarich/moyaforge-ui/components/PreviewCode/styles.css";
 import "@moyarich/moyaforge-ui/components/DocOutline/styles.css";
+import "@moyarich/moyaforge-ui/components/EditPageLink/styles.css";
 import "./styles.css";
 
 const root = document.getElementById("root");

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+### Added
+
+- Add MoyaForge edit links to each example's MDX source on GitHub.
+
 ### Changed
 
 - Use editable MoyaForge preview-code-editor directives for API examples, with the output panel open for console logging. Run JavaScript and TypeScript against the actual workspace parser in a bounded QuickJS runtime.
