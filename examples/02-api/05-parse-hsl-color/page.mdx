@@ -7,9 +7,16 @@ title: "parseHslColor"
 description: "Parse an hsl() or hsla() function and convert it to RGBA channels."
 ---
 
-import Example from "./ParseHslColor";
-import source from "./ParseHslColor.tsx?raw";
+# {frontmatter.title}
 
-<ExamplePage {...frontmatter} source={source}>
-  <Example />
-</ExamplePage>
+{frontmatter.description}
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { parseHslColor } from "@moyarich/css-color-parser";
+
+console.log(parseHslColor("hsl(220 80% 50% / 0.8)"));
+```
+
+:::

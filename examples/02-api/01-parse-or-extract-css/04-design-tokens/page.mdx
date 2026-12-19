@@ -13,3 +13,19 @@ import source from "./DesignTokenExtraction.tsx?raw";
 <ExamplePage {...frontmatter} source={source}>
   <Example />
 </ExamplePage>
+
+## Run the parser
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { extractCssColors, formatCssColor } from "@moyarich/css-color-parser";
+
+const source = ":root { --brand: #635bff; --accent: lime; }";
+const palette = extractCssColors(source).map(({ color }) =>
+  formatCssColor(color, { format: "hex" })
+);
+console.log([...new Set(palette)]);
+```
+
+:::

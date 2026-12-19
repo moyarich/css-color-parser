@@ -1,35 +1,22 @@
-import { loader } from "@monaco-editor/react";
-import * as monaco from "monaco-editor";
-import CssWorker from "monaco-editor/language/css/css.worker?worker";
-import HtmlWorker from "monaco-editor/language/html/html.worker?worker";
-import JsonWorker from "monaco-editor/language/json/json.worker?worker";
-import TypeScriptWorker from "monaco-editor/language/typescript/ts.worker?worker";
-import EditorWorker from "monaco-editor/editor/editor.worker?worker";
+import { configureReactWorkers } from "@moyarich/moyaforge-monaco/workers/configureReactWorkers";
+import parserDeclarations from "../../../../packages/css-color-parser/dist/index.d.ts?raw";
+import resolverDeclarations from "../../../../node_modules/@moyarich/css-expand-collapse/dist/index.d.ts?raw";
 
-(
-  globalThis as typeof globalThis & { MonacoEnvironment: unknown }
-).MonacoEnvironment = {
-  getWorker(_moduleId: string, label: string) {
-    switch (label) {
-      case "css":
-      case "scss":
-      case "less":
-        return new CssWorker();
-      case "html":
-      case "handlebars":
-      case "razor":
-        return new HtmlWorker();
-      case "json":
-        return new JsonWorker();
-      case "javascript":
-      case "typescript":
-        return new TypeScriptWorker();
-      default:
-        return new EditorWorker();
-    }
+const parserDeclarationUri = "file:///node_modules/@moyarich/css-color-parser/index.d.ts";
+const resolverDeclarationUri = "file:///node_modules/@moyarich/css-expand-collapse/index.d.ts";
+
+configureReactWorkers({
+  typescript: {
+    // Example models have inmemory:// URIs, so resolve their imports explicitly.
+    compilerOptions: {
+      paths: {
+        "@moyarich/css-color-parser": [parserDeclarationUri],
+        "@moyarich/css-expand-collapse": [resolverDeclarationUri],
+      },
+    },
+    declarationLibraries: {
+      [parserDeclarationUri]: parserDeclarations,
+      [resolverDeclarationUri]: resolverDeclarations,
+    },
   },
-};
-
-loader.config({ monaco });
-
-export { monaco };
+});

@@ -7,9 +7,16 @@ title: "parseFunctionalComponents"
 description: "Split RGB/HSL-style functional color contents into three channels and optional alpha."
 ---
 
-import Example from "./ParseFunctionalComponents";
-import source from "./ParseFunctionalComponents.tsx?raw";
+# {frontmatter.title}
 
-<ExamplePage {...frontmatter} source={source}>
-  <Example />
-</ExamplePage>
+{frontmatter.description}
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { parseFunctionalComponents } from "@moyarich/css-color-parser";
+
+console.log(parseFunctionalComponents("255 0 0 / 50%"));
+```
+
+:::

@@ -13,3 +13,21 @@ import source from "./NormalizeSource.tsx?raw";
 <ExamplePage {...frontmatter} source={source}>
   <Example />
 </ExamplePage>
+
+## Run the parser
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { extractCssColors, formatCssColor } from "@moyarich/css-color-parser";
+
+let source = "color: rebeccapurple; background: rgb(0 102 204);";
+for (const match of extractCssColors(source).reverse()) {
+  source = source.slice(0, match.start) +
+    formatCssColor(match.color, { format: "hex" }) +
+    source.slice(match.end);
+}
+console.log(source);
+```
+
+:::

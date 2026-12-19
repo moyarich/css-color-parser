@@ -18,3 +18,18 @@ Because each match includes `start` and `end` offsets, callers can map colors ba
 <ExamplePage {...frontmatter} source={source}>
   <Example />
 </ExamplePage>
+
+## Run the parser
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { extractCssColors } from "@moyarich/css-color-parser";
+
+const source = "Use red or #06c for links.";
+for (const match of extractCssColors(source)) {
+  console.log(source.slice(match.start, match.end), match.start, match.end);
+}
+```
+
+:::

@@ -313,7 +313,7 @@ This repository is an npm workspace with two publishable packages and a browser 
 ```text
 packages/css-color-parser/        parser source and tests
 packages/css-color-parser-monaco/ Monaco color provider and React wrapper
-apps/playground/                  Vite workspace for exercising the public package APIs
+apps/playground/                  MoyaForge-powered Vite playground for the public APIs
 ```
 
 Install every workspace dependency and run the same checks used by CI:
@@ -347,4 +347,8 @@ MIT
 
 The playground automatically discovers `examples/**/page.mdx` from the repository root. Keep each page beside its example source. Frontmatter supplies its label and group; numbered directories determine menu order and nesting. New pages need no registry entry.
 
-MDX supports `:::code-group` containing fenced code blocks. Add `[Tab title]` after the fence language to name each tab. For imported source, use `<CodeGroup files={[{ name: "example.ts", value: source, language: "typescript" }]} />`.
+The playground uses [MoyaForge](https://github.com/moyarich/moyaforge) for MDX compilation, code groups, interactive preview/source views, and page outlines. Use `<CodeGroup>` with `<CodeTab label="Example">` children for static code tabs; `ExamplePage` adapts existing example sources to MoyaForge’s `PreviewCode`. The live CSS editor still uses the local parser and Monaco integration. Existing example URLs are preserved.
+
+Use `:::preview-code-editor[Try it]{showOutput=true}` with a JavaScript or TypeScript fence for runnable parser examples, and set `showOutput=true` when the program logs results. Imports from `@moyarich/css-color-parser` execute the workspace parser inside an isolated QuickJS runtime; arbitrary module imports are not available.
+
+The workspace installs dependencies from the public npm registry using standard semver ranges. Published parser package registry settings are configured independently in their manifests.

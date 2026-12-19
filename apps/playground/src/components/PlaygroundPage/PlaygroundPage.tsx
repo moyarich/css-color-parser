@@ -2,6 +2,7 @@ import { isInNavigation } from "../../content/navigationVisibility";
 import { useState } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 
+import { EditPageLink } from "@moyarich/moyaforge-ui/components/EditPageLink";
 import { Outline } from "../Outline/Outline";
 import type { PlaygroundEntry } from "../../content/pages-config";
 
@@ -219,12 +220,13 @@ export function PlaygroundPage({
           <div id="selected-example-page">
             <SelectedPage key={selected.id} />
           </div>
+          <EditPageLink
+            repository="moyarich/css-color-parser"
+            path={selected.path.replace(/^\.\//, "")}
+          />
         </div>
         {selected.tableOfContents.length > 0 && (
-          <aside className="page-outline" aria-label="On this page">
-            <p>On this page</p>
-            <Outline headings={selected.tableOfContents} />
-          </aside>
+          <Outline headings={selected.tableOfContents} />
         )}
       </section>
 

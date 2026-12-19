@@ -24,3 +24,20 @@ import cssSource from "./BlendModePreview.css?raw";
 >
   <Example />
 </ExamplePage>
+
+## Run the parser
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { parseCssColor, formatCssColor } from "@moyarich/css-color-parser";
+
+const foreground = parseCssColor("oklch(60% 0.15 250)");
+const background = parseCssColor("rebeccapurple");
+console.log({
+  foreground: foreground && formatCssColor(foreground.color),
+  background: background && formatCssColor(background.color),
+});
+```
+
+:::

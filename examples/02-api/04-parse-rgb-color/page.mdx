@@ -7,9 +7,17 @@ title: "parseRgbColor"
 description: "Parse an rgb() or rgba() function into RGBA channels."
 ---
 
-import Example from "./ParseRgbColor";
-import source from "./ParseRgbColor.tsx?raw";
+# {frontmatter.title}
 
-<ExamplePage {...frontmatter} source={source}>
-  <Example />
-</ExamplePage>
+{frontmatter.description}
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { parseRgbColor } from "@moyarich/css-color-parser";
+
+console.log(parseRgbColor("rgb(255 0 0 / 50%)"));
+console.log(parseRgbColor("rgba(10, 20, 30, 0.5)"));
+```
+
+:::

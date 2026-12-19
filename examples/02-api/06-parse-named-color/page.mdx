@@ -7,9 +7,17 @@ title: "parseNamedColor"
 description: "Resolve a CSS named color from the built-in named-color table."
 ---
 
-import Example from "./ParseNamedColor";
-import source from "./ParseNamedColor.tsx?raw";
+# {frontmatter.title}
 
-<ExamplePage {...frontmatter} source={source}>
-  <Example />
-</ExamplePage>
+{frontmatter.description}
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { parseNamedColor } from "@moyarich/css-color-parser";
+
+console.log(parseNamedColor("rebeccapurple"));
+console.log(parseNamedColor("not-a-color"));
+```
+
+:::
