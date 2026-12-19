@@ -13,3 +13,20 @@ import source from "./FormatInventory.tsx?raw";
 <ExamplePage {...frontmatter} source={source}>
   <Example />
 </ExamplePage>
+
+## Run the parser
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { extractCssColors } from "@moyarich/css-color-parser";
+
+const source = "color: #06c; background: rebeccapurple; border-color: rgb(0 0 0);";
+const counts: Record<string, number> = {};
+for (const match of extractCssColors(source)) {
+  counts[match.format] = (counts[match.format] ?? 0) + 1;
+}
+console.log(counts);
+```
+
+:::

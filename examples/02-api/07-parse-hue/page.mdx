@@ -7,9 +7,18 @@ title: "parseHue"
 description: "Parse a CSS hue and normalize degrees, turns, grads, or radians to 0–360 degrees."
 ---
 
-import Example from "./ParseHue";
-import source from "./ParseHue.tsx?raw";
+# {frontmatter.title}
 
-<ExamplePage {...frontmatter} source={source}>
-  <Example />
-</ExamplePage>
+{frontmatter.description}
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { parseHue } from "@moyarich/css-color-parser";
+
+console.log(parseHue("0.5turn"));
+console.log(parseHue("-90deg"));
+console.log(parseHue("200grad"));
+```
+
+:::

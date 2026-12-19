@@ -8,33 +8,19 @@ title: "parseCssColor"
 description: "Parse one complete CSS color value and return its detected format and RGBA channels."
 ---
 
-import Example from "./ParseCssColor";
-import source from "./ParseCssColor.tsx?raw";
+# {frontmatter.title}
 
-<ExamplePage {...frontmatter} source={source} preview={<Example />}>
-  Parse one complete value when you already have a color string. Try the samples
-  above, then edit the input. The result includes the detected format and red,
-  green, blue, and alpha channels. Invalid or unresolved values return `null`.
-</ExamplePage>
+{frontmatter.description}
 
-## Use in your project
+:::preview-code-editor[Try it]{showOutput=true}
 
-<CodeGroup>
-<CodeTab label="Install">
-
-```sh
-npm install @moyarich/css-color-parser
-```
-
-</CodeTab>
-<CodeTab label="Parse a color">
-
-```ts
+```ts filename="example.ts"
 import { parseCssColor } from "@moyarich/css-color-parser";
 
-const color = parseCssColor("#635bff80");
+const color = parseCssColor("oklch(60% 0.15 250)");
 console.log(color);
+console.log(parseCssColor("color-mix(in srgb, red 40%, blue)"));
+console.log(parseCssColor("not-a-color"));
 ```
 
-</CodeTab>
-</CodeGroup>
+:::

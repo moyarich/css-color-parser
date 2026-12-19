@@ -13,3 +13,21 @@ import source from "./DuplicateColorAudit.tsx?raw";
 <ExamplePage {...frontmatter} source={source}>
   <Example />
 </ExamplePage>
+
+## Run the parser
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { extractCssColors, formatCssColor } from "@moyarich/css-color-parser";
+
+const source = "color: red; background: #ff0000; border-color: rgb(255 0 0);";
+const groups = new Map<string, string[]>();
+for (const match of extractCssColors(source)) {
+  const key = formatCssColor(match.color, { format: "hex" });
+  groups.set(key, [...(groups.get(key) ?? []), match.value]);
+}
+console.log(Object.fromEntries(groups));
+```
+
+:::

@@ -7,9 +7,17 @@ title: "parseAlpha"
 description: "Parse and clamp an alpha number or percentage to the 0–1 range."
 ---
 
-import Example from "./ParseAlpha";
-import source from "./ParseAlpha.tsx?raw";
+# {frontmatter.title}
 
-<ExamplePage {...frontmatter} source={source}>
-  <Example />
-</ExamplePage>
+{frontmatter.description}
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { parseAlpha } from "@moyarich/css-color-parser";
+
+console.log(parseAlpha("75%"));
+console.log(parseAlpha("0.5"));
+```
+
+:::

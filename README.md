@@ -349,4 +349,6 @@ The playground automatically discovers `examples/**/page.mdx` from the repositor
 
 The playground uses [MoyaForge](https://github.com/moyarich/moyaforge) for MDX compilation, code groups, interactive preview/source views, and page outlines. Use `<CodeGroup>` with `<CodeTab label="Example">` children for static code tabs; `ExamplePage` adapts existing example sources to MoyaForge’s `PreviewCode`. The live CSS editor still uses the local parser and Monaco integration. Existing example URLs are preserved.
 
+Use `:::preview-code-editor[Try it]{showOutput=true}` with a JavaScript or TypeScript fence for runnable parser examples, and set `showOutput=true` when the program logs results. Imports from `@moyarich/css-color-parser` execute the workspace parser inside an isolated QuickJS runtime; arbitrary module imports are not available.
+
 MoyaForge dependencies are explicitly pinned to public npm tarballs because the repository’s `@moyarich` scope is configured for GitHub Packages.

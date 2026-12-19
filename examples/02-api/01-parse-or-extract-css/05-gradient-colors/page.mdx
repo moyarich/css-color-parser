@@ -18,3 +18,16 @@ Gradients contain several independent colors inside a larger expression. Extract
 <ExamplePage {...frontmatter} source={source}>
   <Example />
 </ExamplePage>
+
+## Run the parser
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { extractCssColors } from "@moyarich/css-color-parser";
+
+const gradient = "linear-gradient(90deg, #635bff, oklch(72% 0.16 210))";
+console.log(extractCssColors(gradient));
+```
+
+:::

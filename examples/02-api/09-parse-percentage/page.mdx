@@ -7,9 +7,17 @@ title: "parsePercentage"
 description: "Parse a percentage token and return its numeric percentage value."
 ---
 
-import Example from "./ParsePercentage";
-import source from "./ParsePercentage.tsx?raw";
+# {frontmatter.title}
 
-<ExamplePage {...frontmatter} source={source}>
-  <Example />
-</ExamplePage>
+{frontmatter.description}
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { parsePercentage } from "@moyarich/css-color-parser";
+
+console.log(parsePercentage("62.5%"));
+console.log(parsePercentage("42"));
+```
+
+:::

@@ -18,3 +18,19 @@ A color input often needs more than validation. Once `parseCssColor()` resolves 
 <ExamplePage {...frontmatter} source={source}>
   <Example />
 </ExamplePage>
+
+## Run the parser
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { parseCssColor, formatCssColor } from "@moyarich/css-color-parser";
+
+const parsed = parseCssColor("oklch(60% 0.15 250)");
+if (parsed) {
+  console.log(formatCssColor(parsed.color));
+  console.log(formatCssColor(parsed.color, { format: "hex" }));
+}
+```
+
+:::

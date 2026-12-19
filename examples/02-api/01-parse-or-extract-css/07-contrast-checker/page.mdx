@@ -13,3 +13,33 @@ import source from "./ContrastChecker.tsx?raw";
 <ExamplePage {...frontmatter} source={source}>
   <Example />
 </ExamplePage>
+
+## Run the parser
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { parseCssColor, type RgbaColor } from "@moyarich/css-color-parser";
+
+function linear(channel: number) {
+  const value = channel / 255;
+  return value <= 0.04045
+    ? value / 12.92
+    : ((value + 0.055) / 1.055) ** 2.4;
+}
+
+function luminance({ red, green, blue }: RgbaColor) {
+  return 0.2126 * linear(red) + 0.7152 * linear(green) + 0.0722 * linear(blue);
+}
+
+const foreground = parseCssColor("#333");
+const background = parseCssColor("white");
+if (foreground && background) {
+  const a = luminance(foreground.color);
+  const b = luminance(background.color);
+  const ratio = (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+  console.log({ ratio, aaNormal: ratio >= 4.5 });
+}
+```
+
+:::

@@ -13,3 +13,17 @@ import source from "./ResolveCustomProperties.tsx?raw";
 <ExamplePage {...frontmatter} source={source}>
   <Example />
 </ExamplePage>
+
+## Run the parser
+
+:::preview-code-editor[Try it]{showOutput=true}
+
+```ts filename="example.ts"
+import { parseCssColor, formatCssColor } from "@moyarich/css-color-parser";
+
+const customProperties = { "--brand": "#635bff", "--accent": "var(--brand)" };
+const parsed = parseCssColor("var(--accent)", { customProperties });
+if (parsed) console.log(formatCssColor(parsed.color));
+```
+
+:::
