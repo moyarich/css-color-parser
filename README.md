@@ -23,10 +23,18 @@ The package parses CSS color values into RGBA data and can scan arbitrary source
 
 ## Install
 
-Until a package release is published, install directly from GitHub:
+Requires Node.js 24 or newer. The package is distributed through GitHub Packages.
+
+Add the scoped registry to your project or user `.npmrc`:
+
+```ini
+@moyarich:registry=https://npm.pkg.github.com
+```
+
+Keep registry authentication in your user-level npm configuration or environment; do not commit a token.
 
 ```bash
-npm install github:moyarich/css-color-parser
+npm install @moyarich/css-color-parser@^0.2.0
 ```
 
 Then import from the package normally:
@@ -300,12 +308,12 @@ The package exports:
 
 ## Development
 
-This repository is an npm workspace. The publishable parser stays at the repository root, while browser-facing development tools live under `apps/*`.
+This repository is an npm workspace with two publishable packages and a browser playground.
 
 ```text
-src/             package source
-tests/           root parser tests
-apps/playground/ Vite workspace for exercising the public package API
+packages/css-color-parser/        parser source and tests
+packages/css-color-parser-monaco/ Monaco color provider and React wrapper
+apps/playground/                  Vite workspace for exercising the public package APIs
 ```
 
 Install every workspace dependency and run the same checks used by CI:
@@ -328,12 +336,10 @@ npm run typecheck
 npm test
 npm run test:watch
 npm run build
-npm run check:root
-npm run check:workspaces
 npm run check
 ```
 
-`npm test` explicitly runs the root `tests/` suite. `npm run check` validates the root package first, then each workspace that provides a `check` script.
+`npm test` runs the parser's unit tests. `npm run check` validates each workspace that provides a `check` script.
 
 ## License
 
