@@ -28,5 +28,11 @@
   },
   "devDependencies": {
     "@playwright/test": "1.65.1"
+  },
+  "overrides": {
+    "@moyarich/moyaforge-ui": {
+      "@moyarich/console": "https://registry.npmjs.org/@moyarich/console/-/console-0.1.0.tgz",
+      "@moyarich/console-core": "https://registry.npmjs.org/@moyarich/console-core/-/console-core-0.1.0.tgz"
+    }
   }
 }

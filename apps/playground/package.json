@@ -19,6 +19,7 @@
     "@monaco-editor/react": "^4.7.0",
     "@moyarich/css-color-parser": "file:../../packages/css-color-parser",
     "@moyarich/css-color-parser-monaco": "file:../../packages/css-color-parser-monaco",
+    "@moyarich/moyaforge-ui": "https://registry.npmjs.org/@moyarich/moyaforge-ui/-/moyaforge-ui-0.3.0.tgz",
     "monaco-editor": "^0.56.0",
     "react": "^19.1.1",
     "react-dom": "^19.1.1",
@@ -26,16 +27,12 @@
   },
   "devDependencies": {
     "@mdx-js/rollup": "^3.1.1",
+    "@moyarich/moyaforge-mdx": "https://registry.npmjs.org/@moyarich/moyaforge-mdx/-/moyaforge-mdx-0.1.4.tgz",
     "@stefanprobst/rehype-extract-toc": "^3.0.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
-    "@vitejs/plugin-react": "^5.2.0",
-    "rehype-slug": "^6.0.0",
-    "remark-directive": "^4.0.0",
-    "remark-frontmatter": "^5.0.0",
-    "remark-gfm": "^4.0.1",
-    "remark-mdx-frontmatter": "^5.2.0",
+    "@vitejs/plugin-react": "^6.1.2",
     "typescript": "^5.9.3",
-    "vite": "^7.3.7"
+    "vite": "^8.3.4"
   }
 }

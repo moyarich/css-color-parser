@@ -221,10 +221,7 @@ export function PlaygroundPage({
           </div>
         </div>
         {selected.tableOfContents.length > 0 && (
-          <aside className="page-outline" aria-label="On this page">
-            <p>On this page</p>
-            <Outline headings={selected.tableOfContents} />
-          </aside>
+          <Outline headings={selected.tableOfContents} />
         )}
       </section>
 

@@ -1,5 +1,5 @@
-import { useState, type ReactNode } from "react";
-import { CodeExample, type CodeExampleFile } from "../CodeExample/CodeExample";
+import type { ReactNode } from "react";
+import { PreviewCode } from "@moyarich/moyaforge-ui/components/PreviewCode";
 
 export function ExamplePage({
   eyebrow,
@@ -14,14 +14,18 @@ export function ExamplePage({
   title: string;
   description: string;
   source?: string;
-  files?: readonly CodeExampleFile[];
+  files?: readonly { name: string; value: string; language?: string }[];
   toc?: boolean;
   preview?: ReactNode;
   children: ReactNode;
 }) {
-  const [showCode, setShowCode] = useState(false);
-  const previewContent = preview ?? children;
-  const details = preview ? children : null;
+  const sourceFiles = files?.length
+    ? files.map(({ name, value, language }) => ({
+        label: name,
+        code: value,
+        language,
+      }))
+    : [{ label: "example.tsx", code: source ?? "", language: "tsx" }];
 
   return (
     <>
@@ -31,32 +35,11 @@ export function ExamplePage({
         <p className="section-description">{description}</p>
       </div>
 
-      {details && <div className="example-details">{details}</div>}
+      {preview && <div className="example-details">{children}</div>}
 
-      <div className="example-demo">
-        <div className="preview-toolbar">
-          <span>
-            <span className="live-dot" /> Interactive preview
-          </span>
-        </div>
-        <div className="example-preview">{previewContent}</div>
-        <div className={`example-source${showCode ? " is-expanded" : ""}`}>
-          <CodeExample
-            value={source}
-            files={files}
-            ariaLabel={`${title} source`}
-          />
-          {!showCode && <div className="source-fade" aria-hidden="true" />}
-          <button
-            className="view-code-button"
-            type="button"
-            aria-expanded={showCode}
-            onClick={() => setShowCode((value) => !value)}
-          >
-            {showCode ? "Hide Code" : "View Code"}
-          </button>
-        </div>
-      </div>
+      <PreviewCode title="Interactive preview" files={sourceFiles}>
+        <div className="example-preview">{preview ?? children}</div>
+      </PreviewCode>
     </>
   );
 }
