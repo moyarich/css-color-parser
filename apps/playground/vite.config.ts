@@ -41,8 +41,8 @@ function parserSourcePlugin(): Plugin {
   };
 }
 
-export default defineConfig({
-  base: "/css-color-parser/",
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === "serve" && !isPreview ? "/" : "/css-color-parser/",
   plugins: [
     monacoReactTypesPlugin(fileURLToPath(new URL(".", import.meta.url))),
     parserSourcePlugin(),
@@ -68,4 +68,4 @@ export default defineConfig({
     },
     react({ include: /\.(?:js|jsx|md|mdx|ts|tsx)$/ }),
   ],
-});
+}));
