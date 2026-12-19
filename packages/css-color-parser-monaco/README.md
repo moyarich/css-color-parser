@@ -10,7 +10,7 @@ wrapper and multi-file tabs are optional conveniences.
 
 ## Install
 
-This package is published through GitHub Packages.
+Requires Node.js 24 or newer. This package is distributed through GitHub Packages.
 
 Add the `@moyarich` registry mapping to your project or user `.npmrc`:
 
@@ -24,8 +24,7 @@ commit a GitHub token to the repository.
 Install the package and its peer dependencies:
 
 ```bash
-npm install @moyarich/css-color-parser-monaco@latest \
-  @moyarich/css-color-parser@latest \
+npm install @moyarich/css-color-parser-monaco@^0.1.0 \
   @monaco-editor/react monaco-editor react
 ```
 
@@ -53,7 +52,7 @@ export function ExistingEditor() {
 
 The provider:
 
-- reads CSS colors with `extractCssColors()`
+- reads CSS colors with `extractCssColors()` and resolves document-local custom properties using a flat last-declaration-wins map (not a full CSS cascade)
 - converts parsed colors to Monaco color decorations
 - serializes Monaco color edits with `formatCssColor()`
 - disables Monaco's built-in CSS color provider before registering the parser-backed provider
@@ -192,6 +191,10 @@ color support and optional multi-file state.
 ### `registerCssColorProvider(monaco)`
 
 Registers the parser-backed Monaco CSS color provider once for a Monaco instance.
+
+### `extractMonacoCssColors(source)`
+
+Extracts CSS color expressions and their source ranges using document-local custom-property declarations.
 
 ### Types
 

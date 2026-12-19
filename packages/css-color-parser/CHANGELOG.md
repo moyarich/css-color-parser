@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.2.0
 
 ### Added
 
@@ -18,6 +18,12 @@ color-mix(in hsl longer hue, red, blue, lime)
 ### Fixed
 
 - Improve color accuracy when mixing multiple colors in rectangular color spaces by avoiding intermediate rounding.
+
+### Changed
+
+- Require Node.js 24 or newer for package consumers.
+- Provide separate TypeScript declaration entry points for ESM and CommonJS consumers.
+- Update the shared CSS custom-property resolver dependency to `@moyarich/css-expand-collapse` `^0.1.1`.
 
 ### Limitations
 
