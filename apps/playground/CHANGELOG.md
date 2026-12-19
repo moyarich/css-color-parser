@@ -10,4 +10,8 @@
 - Upgrade the playground to Vite 8 and Monaco 0.58 to match the MoyaForge editor integration.
 - Use standard npm version ranges for MoyaForge dependencies instead of direct tarball URLs.
 
+### Fixed
+
+- Resolve parser imports and their declaration dependencies in the embedded Monaco TypeScript editor.
+
 The playground is private and is not included in the published parser packages.
