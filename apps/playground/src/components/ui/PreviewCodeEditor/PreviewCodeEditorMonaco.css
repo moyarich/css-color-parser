@@ -42,7 +42,7 @@
 }
 
 /* Custom properties inherit through Monaco's shadow root; document selectors do not. */
-.mf-preview-code-editor {
+.mf-preview-code-editor-dialog {
   --vscode-menu-background: var(--mr-monaco-menu-background, light-dark(#ffffff, #252526));
   --vscode-menu-foreground: var(--mr-monaco-menu-foreground, light-dark(#18181b, #f4f4f5));
   --vscode-menu-border: var(--mr-monaco-menu-border, light-dark(#e4e4e7, #454545));
@@ -52,7 +52,7 @@
 }
 
 /* Shared widget colors also cover IntelliSense, color pickers and suggestions. */
-.mf-preview-code-editor {
+.mf-preview-code-editor-dialog {
   --vscode-editorWidget-background: var(--mf-preview-code-editor-widget-background, var(--vscode-menu-background));
   --vscode-editorWidget-foreground: var(--mf-preview-code-editor-widget-foreground, var(--vscode-menu-foreground));
   --vscode-editorWidget-border: var(--mf-preview-code-editor-widget-border, var(--vscode-menu-border));
