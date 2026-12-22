@@ -298,8 +298,8 @@ export function PreviewCodeEditor<T = unknown>({
       height="100%"
       options={{
         fixedOverflowWidgets: true,
-        // Monaco routes context menus through the overflow host in shadow mode.
-        useShadowDOM: true,
+        // External overflow widgets share the document stylesheet and dialog theme.
+        useShadowDOM: false,
         overflowWidgetsDomNode: overlayHost ?? undefined,
         automaticLayout: true,
         ...options,
