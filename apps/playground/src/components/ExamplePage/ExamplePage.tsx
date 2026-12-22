@@ -2,7 +2,7 @@ import "./ExamplePage.css";
 import { type ReactNode } from "react";
 import { type CodeExampleFile } from "../CodeExample/CodeExample";
 
-import { ExampleSource } from "./ExampleSource/ExampleSource";
+import { ExampleSource } from "../ExampleSource/ExampleSource";
 
 export function ExamplePage({
   eyebrow,
@@ -52,7 +52,11 @@ export function ExamplePage({
           <div className="preview-toolbar">{previewToolbar}</div>
         )}
         <div className="example-preview">{previewContent}</div>
-        <ExampleSource source={source} files={files} ariaLabel={`${title} source`} />
+        <ExampleSource
+          source={source}
+          files={files}
+          ariaLabel={`${title} source`}
+        />
       </div>
     </>
   );

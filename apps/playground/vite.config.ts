@@ -13,6 +13,11 @@ import remarkCodeGroup from "./src/mdx/remarkCodeGroup.js";
 
 export default defineConfig({
   base: "/",
+  resolve: {
+    alias: {
+      "@": "/src",
+    },
+  },
   plugins: [
     mdx({
       providerImportSource: "@mdx-js/react",
