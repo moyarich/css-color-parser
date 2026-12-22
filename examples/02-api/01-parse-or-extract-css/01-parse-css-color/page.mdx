@@ -13,13 +13,19 @@ import source from "./ParseCssColor.tsx?raw";
 
 ## Usage
 
-:::code-group
+::::code-group
 
-```sh [Install]
+:::tab[Install]
+
+```sh
 npm install @moyarich/css-color-parser
 ```
 
-```ts [Parse a color]
+:::
+
+:::tab[Parse a color]
+
+```ts
 import { parseCssColor } from "@moyarich/css-color-parser";
 
 const color = parseCssColor("#635bff80");
@@ -27,6 +33,8 @@ console.log(color);
 ```
 
 :::
+
+::::
 
 <ExamplePage {...frontmatter} source={source} preview={<Example />}>
   Parse one complete value when you already have a color string. Try the samples

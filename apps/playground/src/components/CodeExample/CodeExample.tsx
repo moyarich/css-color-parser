@@ -1,10 +1,8 @@
 import "./CodeExample.css";
 import { useMemo, useState } from "react";
 import { CopyButton } from "../ui/CopyButton";
-import {
-  CssColorEditor,
-  type CssColorEditorFile,
-} from "@moyarich/css-color-parser-monaco";
+import { CssColorEditor } from "../../lib/CssColorEditor";
+import type { CssColorEditorFile } from "@moyarich/css-color-parser-monaco";
 
 export type CodeExampleFile = CssColorEditorFile;
 

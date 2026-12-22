@@ -357,4 +357,47 @@ npx @moyarich/moyaforge-cli@latest add edit-page-link --cwd apps/playground
 Registry components live in `apps/playground/src/components/ui`. The playground
 retains its own interactive color previews and `ExampleSource` source panels.
 
-MDX supports `:::code-group` containing fenced code blocks. Add `[Tab title]` after the fence language to name each tab. For imported source, use `<CodeGroup files={[{ name: "example.ts", value: source, language: "typescript" }]} />`.
+MDX uses the shared MoyaForge compiler. Supported directives include
+`code-group`, `tabs`, `preview`, `preview-code-editor`, `card`, and
+custom callouts such as `warning` or `tip`. Mermaid fences render diagrams.
+
+Use four colons around a code group and three around each named tab:
+
+````md
+::::code-group
+
+:::tab[Install]
+
+```sh
+npm install @moyarich/css-color-parser
+```
+
+:::
+
+:::tab[Usage]
+
+```ts
+import { parseNamedColor } from "@moyarich/css-color-parser";
+console.log(parseNamedColor("red"));
+```
+
+:::
+
+::::
+````
+
+Runnable JavaScript and TypeScript examples use an isolated QuickJS runtime
+that permits importing the current workspace parser:
+
+````md
+:::preview-code-editor[Named color]{showOutput=true}
+
+```ts filename="example.ts"
+import { parseNamedColor } from "@moyarich/css-color-parser";
+console.log(parseNamedColor("red"));
+```
+
+:::
+````
+
+Existing visual examples can continue using `ExamplePage` and `ExampleSource`.
