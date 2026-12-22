@@ -11,7 +11,7 @@ import remarkMdxFrontmatter from "remark-mdx-frontmatter";
 import { defineConfig } from "vite";
 
 export default defineConfig({
-  base: "/css-color-parser/",
+  base: "/",
   esbuild: { jsx: "automatic" },
   plugins: [
     mdx({
