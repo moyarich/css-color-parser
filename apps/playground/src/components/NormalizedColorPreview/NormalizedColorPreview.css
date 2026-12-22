@@ -1,0 +1,26 @@
+.normalized-color-preview {
+  --_mr-normalized-color-preview-swatch-width: var(--mr-normalized-color-preview-swatch-width, 120px);
+  --_mr-normalized-color-preview-gap: var(--mr-normalized-color-preview-gap, 18px);
+  --_mr-normalized-color-preview-padding: var(--mr-normalized-color-preview-padding, 18px);
+  --_mr-normalized-color-preview-border: var(--mr-normalized-color-preview-border, var(--line));
+  --_mr-normalized-color-preview-radius: var(--mr-normalized-color-preview-radius, 10px);
+  --_mr-normalized-color-preview-background: var(--mr-normalized-color-preview-background, #fbfcff);
+  display: grid;
+  grid-template-columns: var(--_mr-normalized-color-preview-swatch-width) minmax(0, 1fr);
+  gap: var(--_mr-normalized-color-preview-gap);
+  align-items: center;
+  padding: var(--_mr-normalized-color-preview-padding);
+  border: 1px solid var(--_mr-normalized-color-preview-border);
+  border-radius: var(--_mr-normalized-color-preview-radius);
+  background: var(--_mr-normalized-color-preview-background);
+}
+.normalized-color-preview__details {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+.normalized-color-preview__details code { font-size: 11px; overflow-wrap: anywhere; }
+.normalized-color-preview__details span { color: var(--muted); font-size: 10px; }
+@media (max-width: 620px) {
+  .normalized-color-preview { grid-template-columns: 1fr; }
+}

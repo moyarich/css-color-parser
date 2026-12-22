@@ -10,7 +10,8 @@ description: "Use exact UTF-16 source ranges to annotate every resolvable color 
 
 import Example from "./HighlightColors";
 import source from "./HighlightColors.tsx?raw";
-import styles from "./HighlightColors.css?raw";
+import componentSource from "../../../../apps/playground/src/components/ColorHighlightedText/ColorHighlightedText.tsx?raw";
+import styles from "../../../../apps/playground/src/components/ColorHighlightedText/ColorHighlightedText.css?raw";
 
 ## Why this is useful
 
@@ -18,7 +19,8 @@ Because each match includes `start` and `end` offsets, callers can map colors ba
 
 <ExamplePage {...frontmatter} files={[
   { name: "HighlightColors.tsx", value: source, language: "typescript" },
-  { name: "HighlightColors.css", value: styles, language: "css" },
+  { name: "ColorHighlightedText.tsx", value: componentSource, language: "typescript" },
+  { name: "ColorHighlightedText.css", value: styles, language: "css" },
 ]}>
   <Example />
 </ExamplePage>
