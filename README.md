@@ -347,4 +347,14 @@ MIT
 
 The playground automatically discovers `examples/**/page.mdx` from the repository root. Keep each page beside its example source. Frontmatter supplies its label and group; numbered directories determine menu order and nesting. New pages need no registry entry.
 
+Shared documentation UI is installed as editable source from MoyaForge. To add
+another registry component from the repository root:
+
+```sh
+npx @moyarich/moyaforge-cli@latest add edit-page-link --cwd apps/playground
+```
+
+Registry components live in `apps/playground/src/components/ui`. The playground
+retains its own interactive color previews and `ExampleSource` source panels.
+
 MDX supports `:::code-group` containing fenced code blocks. Add `[Tab title]` after the fence language to name each tab. For imported source, use `<CodeGroup files={[{ name: "example.ts", value: source, language: "typescript" }]} />`.

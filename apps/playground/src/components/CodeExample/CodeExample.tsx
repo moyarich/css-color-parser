@@ -1,5 +1,6 @@
 import "./CodeExample.css";
 import { useMemo, useState } from "react";
+import { CopyButton } from "../ui/CopyButton";
 import {
   CssColorEditor,
   type CssColorEditorFile,
@@ -22,23 +23,17 @@ export function CodeExample({ value, files, ariaLabel }: CodeExampleProps) {
     [files, value],
   );
   const [activeName, setActiveName] = useState(sourceFiles[0]?.name ?? "");
-  const [copied, setCopied] = useState(false);
 
   const activeFile =
     sourceFiles.find((file) => file.name === activeName) ?? sourceFiles[0];
 
-  const copy = async () => {
-    if (!activeFile) return;
-    await navigator.clipboard.writeText(activeFile.value);
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 1200);
-  };
-
   return (
     <div className="code-example" role="group" aria-label={ariaLabel}>
-      <button className="copy-button" type="button" onClick={copy}>
-        {copied ? "Copied" : "Copy"}
-      </button>
+      <CopyButton
+        className="copy-button"
+        value={activeFile?.value}
+        disabled={!activeFile}
+      />
 
       <CssColorEditor
         files={sourceFiles}
