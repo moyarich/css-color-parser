@@ -1,7 +1,7 @@
 import { formatCssColor, type RgbaColor } from "@moyarich/css-color-parser";
-import "./ContrastPreview.css";
+import "./PreviewContrast.css";
 
-export function ContrastPreview({
+export function PreviewContrast({
   foreground,
   background,
   ratio,

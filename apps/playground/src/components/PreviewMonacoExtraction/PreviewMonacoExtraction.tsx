@@ -6,9 +6,9 @@ import {
 } from "@moyarich/css-color-parser-monaco";
 import type { editor } from "monaco-editor";
 import { ColorMatchList } from "../ColorMatchList";
-import "./MonacoExtraction.css";
+import "./PreviewMonacoExtraction.css";
 
-export function MonacoExtraction({
+export function PreviewMonacoExtraction({
   source,
   title,
 }: {

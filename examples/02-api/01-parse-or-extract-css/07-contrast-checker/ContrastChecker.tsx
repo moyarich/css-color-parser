@@ -2,7 +2,7 @@ import "./ContrastChecker.css";
 import { useState } from "react";
 import { parseCssColor } from "@moyarich/css-color-parser";
 import { ColorInput } from "../../../../apps/playground/src/components/ColorInput";
-import { ContrastPreview } from "../../../../apps/playground/src/components/ContrastPreview";
+import { PreviewContrast } from "../../../../apps/playground/src/components/PreviewContrast";
 import { contrastRatio } from "./contrastRatio";
 
 export default function ContrastChecker() {
@@ -22,7 +22,7 @@ export default function ContrastChecker() {
         <ColorInput label="Foreground" value={foreground} onChange={setForeground} />
         <ColorInput label="Background" value={background} onChange={setBackground} />
       </div>
-      <ContrastPreview foreground={fg} background={bg} ratio={ratio} />
+      <PreviewContrast foreground={fg} background={bg} ratio={ratio} />
     </div>
   );
 }

@@ -1,8 +1,8 @@
 import { formatCssColor, type ParsedCssColor } from "@moyarich/css-color-parser";
 import { ColorSwatch } from "../ColorSwatch";
-import "./NormalizedColorPreview.css";
+import "./PreviewNormalizedColor.css";
 
-export function NormalizedColorPreview({ parsed }: { parsed: ParsedCssColor | null }) {
+export function PreviewNormalizedColor({ parsed }: { parsed: ParsedCssColor | null }) {
   const normalized = parsed ? formatCssColor(parsed.color) : null;
 
   return (

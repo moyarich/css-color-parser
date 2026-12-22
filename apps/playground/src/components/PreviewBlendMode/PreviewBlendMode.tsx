@@ -8,9 +8,9 @@ import {
   type BlendLayer,
   type BlendMode,
 } from "./blendMode";
-import "./BlendModePreview.css";
+import "./PreviewBlendMode.css";
 
-export interface BlendModePreviewProps {
+export interface PreviewBlendModeProps {
   initialForeground: string;
   initialBackground: string;
   initialCanvas: string;
@@ -18,13 +18,13 @@ export interface BlendModePreviewProps {
   initialTopLayer?: BlendLayer;
 }
 
-export function BlendModePreview({
+export function PreviewBlendMode({
   initialForeground,
   initialBackground,
   initialCanvas,
   initialMode = "multiply",
   initialTopLayer = "foreground",
-}: BlendModePreviewProps) {
+}: PreviewBlendModeProps) {
   const [foreground, setForeground] = useState(initialForeground);
   const [background, setBackground] = useState(initialBackground);
   const [canvas, setCanvas] = useState(initialCanvas);

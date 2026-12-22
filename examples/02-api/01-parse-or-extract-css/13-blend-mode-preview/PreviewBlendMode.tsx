@@ -1,8 +1,8 @@
-import { BlendModePreview } from "../../../../apps/playground/src/components/BlendModePreview";
+import { PreviewBlendMode } from "../../../../apps/playground/src/components/PreviewBlendMode";
 
 export default function BlendModeExample() {
   return (
-    <BlendModePreview
+    <PreviewBlendMode
       initialForeground="#dc7182"
       initialBackground="#42bfd0"
       initialCanvas="#f7eef8"
