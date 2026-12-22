@@ -8,8 +8,12 @@ description: "Resolve a CSS named color from the built-in named-color table."
 ---
 
 import Example from "./ParseNamedColor";
-import source from "./ParseNamedColor.tsx?raw";
+import source from "./usage.ts?raw";
+import previewSource from "./ParseNamedColor.tsx?raw";
 
-<ExamplePage {...frontmatter} source={source}>
+<ExamplePage {...frontmatter} files={[
+  { name: "usage.ts", value: source, language: "typescript" },
+  { name: "ParseNamedColor.tsx", value: previewSource, language: "typescript" },
+]}>
   <Example />
 </ExamplePage>
