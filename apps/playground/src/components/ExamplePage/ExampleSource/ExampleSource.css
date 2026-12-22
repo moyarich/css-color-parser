@@ -1,0 +1,54 @@
+.example-source {
+  position: relative;
+  --_mr-example-source-height: var(--mr-example-source-height, var(--mr-example-page-source-height, 122px));
+  --_mr-example-source-background: var(--mr-example-source-background, #fafbfe);
+  --_mr-example-source-border: var(--mr-example-source-border, var(--line));
+  --_mr-example-source-button-offset: var(--mr-example-source-button-offset, 18px);
+  --_mr-example-source-button-radius: var(--mr-example-source-button-radius, 6px);
+  max-height: var(--_mr-example-source-height);
+  overflow: hidden;
+  border-top: 1px solid var(--_mr-example-source-border);
+  background: var(--_mr-example-source-background);
+}
+.example-source.is-expanded {
+  max-height: none;
+  padding-bottom: 10px;
+}
+.example-source .view-code-button {
+  padding: 7px 12px;
+  border: 1px solid #dcdfea;
+  border-radius: var(--_mr-example-source-button-radius);
+  background: #fff;
+  color: #50566a;
+  font-size: 11px;
+  font-weight: 600;
+}
+.example-source .view-code-button:hover {
+  background: #f1eefb;
+  border-color: #bdb1e4;
+}
+.example-source:not(.is-expanded) .copy-button {
+  visibility: hidden;
+}
+.example-source .source-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent, var(--_mr-example-source-background) 85%);
+}
+.example-source .view-code-button {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: var(--_mr-example-source-button-offset);
+  transform: translateX(-50%);
+  box-shadow: 0 2px 4px #22222205;
+}
+.example-source.is-expanded .view-code-button {
+  position: relative;
+  display: block;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  margin: 12px auto 0;
+}

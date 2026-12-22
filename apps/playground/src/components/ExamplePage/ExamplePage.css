@@ -62,56 +62,6 @@
   padding: var(--_mr-example-page-preview-padding);
   min-height: var(--_mr-example-page-preview-min-height);
 }
-.example-source {
-  position: relative;
-  --_mr-example-page-source-height: var(--mr-example-page-source-height, 122px);
-  max-height: var(--_mr-example-page-source-height);
-  overflow: hidden;
-  border-top: 1px solid var(--line);
-  background: #fafbfe;
-}
-.example-source.is-expanded {
-  max-height: none;
-  padding-bottom: 10px;
-}
-.view-code-button {
-  padding: 7px 12px;
-  border: 1px solid #dcdfea;
-  border-radius: 6px;
-  background: #fff;
-  color: #50566a;
-  font-size: 11px;
-  font-weight: 600;
-}
-.view-code-button:hover {
-  background: #f1eefb;
-  border-color: #bdb1e4;
-}
-.example-source:not(.is-expanded) .copy-button {
-  visibility: hidden;
-}
-.source-fade {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(#fafbfe15, #fafbfe 85%);
-}
-.view-code-button {
-  position: absolute;
-  z-index: 4;
-  left: 50%;
-  bottom: 18px;
-  transform: translateX(-50%);
-  box-shadow: 0 2px 4px #22222205;
-}
-.example-source.is-expanded .view-code-button {
-  position: relative;
-  display: block;
-  left: auto;
-  bottom: auto;
-  transform: none;
-  margin: 12px auto 0;
-}
 .example-details {
   max-width: 780px;
   margin: 0 0 24px;

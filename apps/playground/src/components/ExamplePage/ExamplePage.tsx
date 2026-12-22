@@ -1,6 +1,8 @@
 import "./ExamplePage.css";
-import { useState, type ReactNode } from "react";
-import { CodeExample, type CodeExampleFile } from "../CodeExample/CodeExample";
+import { type ReactNode } from "react";
+import { type CodeExampleFile } from "../CodeExample/CodeExample";
+
+import { ExampleSource } from "./ExampleSource/ExampleSource";
 
 export function ExamplePage({
   eyebrow,
@@ -24,7 +26,6 @@ export function ExamplePage({
   showPreviewToolbar?: boolean;
   previewToolbar?: ReactNode;
 }) {
-  const [showCode, setShowCode] = useState(false);
   const previewContent = preview ?? children;
   const details = preview ? children : null;
 
@@ -51,23 +52,7 @@ export function ExamplePage({
           <div className="preview-toolbar">{previewToolbar}</div>
         )}
         <div className="example-preview">{previewContent}</div>
-        // sub component ExampleSource
-        <div className={`example-source${showCode ? " is-expanded" : ""}`}>
-          <CodeExample
-            value={source}
-            files={files}
-            ariaLabel={`${title} source`}
-          />
-          {!showCode && <div className="source-fade" aria-hidden="true" />}
-          <button
-            className="view-code-button"
-            type="button"
-            aria-expanded={showCode}
-            onClick={() => setShowCode((value) => !value)}
-          >
-            {showCode ? "Hide Code" : "View Code"}
-          </button>
-        </div>
+        <ExampleSource source={source} files={files} ariaLabel={`${title} source`} />
       </div>
     </>
   );
