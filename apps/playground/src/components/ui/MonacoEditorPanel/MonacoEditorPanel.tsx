@@ -56,7 +56,7 @@ export function MonacoEditorPanel({
           height={height}
           width={width}
           theme={theme}
-          options={options}
+          options={{ useShadowDOM: false, ...options }}
           loading={loading}
           beforeMount={beforeMount}
           onMount={onMount}
