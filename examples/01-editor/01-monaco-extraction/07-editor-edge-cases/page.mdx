@@ -8,18 +8,18 @@ description: "Incomplete expressions, identifiers, and function-name boundaries.
 toc: true
 ---
 
-import { MonacoExtraction } from "../../../../apps/playground/src/components/MonacoExtraction";
+import { PreviewMonacoExtraction } from "../../../../apps/playground/src/components/PreviewMonacoExtraction";
 import source from "./source";
 import sourceCode from "./source.ts?raw";
-import previewSource from "../../../../apps/playground/src/components/MonacoExtraction/MonacoExtraction.tsx?raw";
+import previewSource from "../../../../apps/playground/src/components/PreviewMonacoExtraction/PreviewMonacoExtraction.tsx?raw";
 
 <ExamplePage
   {...frontmatter}
   files={[
     { name: "source.ts", value: sourceCode, language: "typescript" },
-    { name: "MonacoExtraction.tsx", value: previewSource, language: "typescript" },
+    { name: "PreviewMonacoExtraction.tsx", value: previewSource, language: "typescript" },
   ]}
-  preview={<MonacoExtraction source={source} title={frontmatter.title} />}
+  preview={<PreviewMonacoExtraction source={source} title={frontmatter.title} />}
 >
 
 ## Extraction behavior

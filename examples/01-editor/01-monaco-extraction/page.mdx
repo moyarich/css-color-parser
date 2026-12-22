@@ -8,18 +8,18 @@ description: "Use extractCssColors() as Monaco's live document color provider, t
 toc: true
 ---
 
-import { MonacoExtraction } from "../../../apps/playground/src/components/MonacoExtraction";
+import { PreviewMonacoExtraction } from "../../../apps/playground/src/components/PreviewMonacoExtraction";
 import source from "./overviewSource";
 import sourceCode from "./overviewSource.ts?raw";
-import previewSource from "../../../apps/playground/src/components/MonacoExtraction/MonacoExtraction.tsx?raw";
+import previewSource from "../../../apps/playground/src/components/PreviewMonacoExtraction/PreviewMonacoExtraction.tsx?raw";
 
 <ExamplePage
   {...frontmatter}
   files={[
     { name: "overviewSource.ts", value: sourceCode, language: "typescript" },
-    { name: "MonacoExtraction.tsx", value: previewSource, language: "typescript" },
+    { name: "PreviewMonacoExtraction.tsx", value: previewSource, language: "typescript" },
   ]}
-  preview={<MonacoExtraction source={source} title="Monaco extraction" />}
+  preview={<PreviewMonacoExtraction source={source} title="Monaco extraction" />}
 >
 
 ## Overview
