@@ -1,4 +1,5 @@
 import { useId, useState } from "react";
+import { OutputPanel } from "../OutputPanel";
 
 export interface FunctionParameter {
   name: string;
@@ -101,12 +102,9 @@ export function FunctionExample({
         })}
       </div>
 
-      <div className="output-label">
-        {failed ? "Input error" : "Live result"}
-      </div>
-      <pre className={failed ? "result-error" : undefined} aria-live="polite">
+      <OutputPanel label={failed ? "Input error" : "Live result"} error={failed} live>
         {output}
-      </pre>
+      </OutputPanel>
       {output === "null" && (
         <p className="result-hint">
           No color could be parsed. Try a complete, supported CSS color value.

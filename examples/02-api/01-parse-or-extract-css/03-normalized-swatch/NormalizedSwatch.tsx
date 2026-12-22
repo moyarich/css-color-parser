@@ -1,30 +1,21 @@
+import "./NormalizedSwatch.css";
+import { ColorSwatch } from "../../../../apps/playground/src/components/ColorSwatch";
+import { ColorInput } from "../../../../apps/playground/src/components/ColorInput";
 import { useState } from "react";
-import { parseCssColor } from "@moyarich/css-color-parser";
+import { formatCssColor, parseCssColor } from "@moyarich/css-color-parser";
 
 export default function NormalizedSwatch() {
   const [value, setValue] = useState("oklch(60% 0.15 250)");
   const parsed = parseCssColor(value);
 
-  const normalized = parsed
-    ? `rgba(${Math.round(parsed.color.red)}, ${Math.round(parsed.color.green)}, ${Math.round(parsed.color.blue)}, ${parsed.color.alpha})`
-    : null;
+  const normalized = parsed ? formatCssColor(parsed.color) : null;
 
   return (
     <div className="usage-example">
-      <label htmlFor="normalized-swatch-input">CSS color</label>
-      <input
-        id="normalized-swatch-input"
-        value={value}
-        onChange={(event) => setValue(event.target.value)}
-        spellCheck={false}
-      />
+      <ColorInput label="CSS color" value={value} onChange={setValue} />
 
       <div className="swatch-result">
-        <div
-          className="normalized-swatch"
-          style={{ background: normalized ?? "transparent" }}
-          aria-label={normalized ? `Preview of ${normalized}` : "Invalid color"}
-        />
+        <ColorSwatch color={parsed?.color ?? null} variant="preview" label={normalized ? `Preview of ${normalized}` : "Invalid color"} />
         <div>
           <strong>{parsed ? "Resolved color" : "Not resolved"}</strong>
           {parsed ? (

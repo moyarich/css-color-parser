@@ -9,7 +9,11 @@ description: "Resolve two CSS color syntaxes to RGBA channels, then use those ch
 
 import Example from "./ContrastChecker";
 import source from "./ContrastChecker.tsx?raw";
+import styles from "./ContrastChecker.css?raw";
 
-<ExamplePage {...frontmatter} source={source}>
+<ExamplePage {...frontmatter} files={[
+  { name: "ContrastChecker.tsx", value: source, language: "typescript" },
+  { name: "ContrastChecker.css", value: styles, language: "css" },
+]}>
   <Example />
 </ExamplePage>

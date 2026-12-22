@@ -1,3 +1,5 @@
+import "./ContrastChecker.css";
+import { ColorInput } from "../../../../apps/playground/src/components/ColorInput";
 import { useMemo, useState } from "react";
 import { parseCssColor } from "@moyarich/css-color-parser";
 
@@ -54,24 +56,8 @@ export default function ContrastChecker() {
   return (
     <div className="usage-example">
       <div className="contrast-inputs">
-        <div>
-          <label htmlFor="contrast-foreground">Foreground</label>
-          <input
-            id="contrast-foreground"
-            value={foreground}
-            onChange={(event) => setForeground(event.target.value)}
-            spellCheck={false}
-          />
-        </div>
-        <div>
-          <label htmlFor="contrast-background">Background</label>
-          <input
-            id="contrast-background"
-            value={background}
-            onChange={(event) => setBackground(event.target.value)}
-            spellCheck={false}
-          />
-        </div>
+        <ColorInput label="Foreground" value={foreground} onChange={setForeground} />
+        <ColorInput label="Background" value={background} onChange={setBackground} />
       </div>
 
       <div

@@ -9,7 +9,11 @@ description: "Canonicalize extracted RGBA channels and detect different CSS synt
 
 import Example from "./DuplicateColorAudit";
 import source from "./DuplicateColorAudit.tsx?raw";
+import styles from "./DuplicateColorAudit.css?raw";
 
-<ExamplePage {...frontmatter} source={source}>
+<ExamplePage {...frontmatter} files={[
+  { name: "DuplicateColorAudit.tsx", value: source, language: "typescript" },
+  { name: "DuplicateColorAudit.css", value: styles, language: "css" },
+]}>
   <Example />
 </ExamplePage>

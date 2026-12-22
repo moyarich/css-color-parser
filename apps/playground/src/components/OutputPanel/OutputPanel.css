@@ -1,0 +1,11 @@
+.output-panel {
+  --_mr-output-panel-gap: var(--mr-output-panel-gap, 8px);
+  --_mr-output-panel-label-margin: var(--mr-output-panel-label-margin, 0);
+  display: grid;
+  gap: var(--_mr-output-panel-gap);
+  min-width: 0;
+}
+.output-panel .output-label {
+  margin: var(--_mr-output-panel-label-margin);
+}
+.function-preview > .output-panel { margin-top: 24px; }

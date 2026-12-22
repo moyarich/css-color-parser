@@ -1,3 +1,5 @@
+import { OutputPanel } from "../../../../apps/playground/src/components/OutputPanel";
+import { ColorInput } from "../../../../apps/playground/src/components/ColorInput";
 import { useMemo, useState, type CSSProperties } from "react";
 import { formatCssColor, parseCssColor } from "@moyarich/css-color-parser";
 import "./BlendModePreview.css";
@@ -41,15 +43,6 @@ export default function BlendModePreview() {
       foreground: formatCssColor(foregroundResult.color),
       background: formatCssColor(backgroundResult.color),
       canvas: formatCssColor(canvasResult.color),
-      foregroundPicker: formatCssColor(foregroundResult.color, {
-        format: "hex",
-      }).slice(0, 7),
-      backgroundPicker: formatCssColor(backgroundResult.color, {
-        format: "hex",
-      }).slice(0, 7),
-      canvasPicker: formatCssColor(canvasResult.color, {
-        format: "hex",
-      }).slice(0, 7),
       foregroundFormat: foregroundResult.format,
       backgroundFormat: backgroundResult.format,
       canvasFormat: canvasResult.format,
@@ -105,59 +98,9 @@ export default function BlendModePreview() {
           <div className="blend-sidebar__section">
             <span className="blend-sidebar__title">Colors</span>
 
-            <div className="blend-control">
-              <label htmlFor="blend-foreground">Foreground</label>
-              <div className="blend-color-input">
-                <input
-                  id="blend-foreground"
-                  value={foreground}
-                  onChange={(event) => setForeground(event.target.value)}
-                  spellCheck={false}
-                />
-                <input
-                  type="color"
-                  aria-label="Pick foreground color"
-                  value={parsed?.foregroundPicker ?? "#000000"}
-                  onChange={(event) => setForeground(event.target.value)}
-                />
-              </div>
-            </div>
-
-            <div className="blend-control">
-              <label htmlFor="blend-background">Background</label>
-              <div className="blend-color-input">
-                <input
-                  id="blend-background"
-                  value={background}
-                  onChange={(event) => setBackground(event.target.value)}
-                  spellCheck={false}
-                />
-                <input
-                  type="color"
-                  aria-label="Pick background color"
-                  value={parsed?.backgroundPicker ?? "#ffffff"}
-                  onChange={(event) => setBackground(event.target.value)}
-                />
-              </div>
-            </div>
-
-            <div className="blend-control">
-              <label htmlFor="blend-canvas">Canvas</label>
-              <div className="blend-color-input">
-                <input
-                  id="blend-canvas"
-                  value={canvas}
-                  onChange={(event) => setCanvas(event.target.value)}
-                  spellCheck={false}
-                />
-                <input
-                  type="color"
-                  aria-label="Pick canvas color"
-                  value={parsed?.canvasPicker ?? "#ffffff"}
-                  onChange={(event) => setCanvas(event.target.value)}
-                />
-              </div>
-            </div>
+            <ColorInput label="Foreground" value={foreground} onChange={setForeground} picker />
+            <ColorInput label="Background" value={background} onChange={setBackground} picker pickerFallback="#ffffff" />
+            <ColorInput label="Canvas" value={canvas} onChange={setCanvas} picker pickerFallback="#ffffff" />
           </div>
 
           <div className="blend-sidebar__section">
@@ -250,10 +193,7 @@ export default function BlendModePreview() {
             </div>
           </div>
 
-          <div className="blend-generated-css">
-            <div className="output-label">Generated CSS</div>
-            <pre>{generatedCss}</pre>
-          </div>
+          <OutputPanel label="Generated CSS">{generatedCss}</OutputPanel>
         </>
       )}
     </div>

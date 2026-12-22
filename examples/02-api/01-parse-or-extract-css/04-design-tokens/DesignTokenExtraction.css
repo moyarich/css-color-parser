@@ -1,0 +1,16 @@
+.palette-summary {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  align-items: baseline;
+}
+
+.palette-summary strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.palette-summary span {
+  color: var(--muted);
+  font-size: 11px;
+}

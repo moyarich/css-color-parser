@@ -48,38 +48,9 @@
   text-transform: uppercase;
 }
 
-.blend-control {
-  min-width: 0;
-}
-
-.blend-control label {
+.blend-sidebar .color-input label {
   margin-bottom: 6px;
   font-size: 10px;
-}
-
-.blend-color-input {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 38px;
-  gap: 7px;
-}
-
-.blend-color-input input {
-  height: 38px;
-  padding: 8px 10px;
-  font:
-    11px ui-monospace,
-    SFMono-Regular,
-    Consolas,
-    monospace;
-}
-
-.blend-color-input input[type="color"] {
-  width: 38px;
-  padding: 3px;
-  border: 1px solid #d9deea;
-  border-radius: 7px;
-  background: var(--blend-ui-surface);
-  cursor: pointer;
 }
 
 .blend-mode-grid {
@@ -212,15 +183,6 @@
   text-overflow: ellipsis;
   font-size: 11px;
   white-space: nowrap;
-}
-
-.blend-generated-css {
-  display: grid;
-  gap: 8px;
-}
-
-.blend-generated-css .output-label {
-  margin: 0;
 }
 
 @media (max-width: 860px) {

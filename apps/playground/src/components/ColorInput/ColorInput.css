@@ -1,0 +1,24 @@
+.color-input {
+  --_mr-color-input-picker-size: var(--mr-color-input-picker-size, 38px);
+  --_mr-color-input-gap: var(--mr-color-input-gap, 7px);
+  --_mr-color-input-background: var(--mr-color-input-background, #fff);
+  min-width: 0;
+}
+.color-input__controls--picker {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--_mr-color-input-picker-size);
+  gap: var(--_mr-color-input-gap);
+}
+.color-input__controls--picker input {
+  height: var(--_mr-color-input-picker-size);
+  padding: 8px 10px;
+  font: 11px ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.color-input__controls--picker input[type="color"] {
+  width: var(--_mr-color-input-picker-size);
+  padding: 3px;
+  border: 1px solid #d9deea;
+  border-radius: 7px;
+  background: var(--_mr-color-input-background);
+  cursor: pointer;
+}

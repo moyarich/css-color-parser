@@ -10,11 +10,15 @@ description: "Extract every resolvable color from a gradient and reuse the resul
 
 import Example from "./GradientColors";
 import source from "./GradientColors.tsx?raw";
+import styles from "./GradientColors.css?raw";
 
 ## Why this is useful
 
 Gradients contain several independent colors inside a larger expression. Extracting them lets tooling inspect stops, build palettes, generate documentation, or let users edit individual colors without parsing the entire declaration manually.
 
-<ExamplePage {...frontmatter} source={source}>
+<ExamplePage {...frontmatter} files={[
+  { name: "GradientColors.tsx", value: source, language: "typescript" },
+  { name: "GradientColors.css", value: styles, language: "css" },
+]}>
   <Example />
 </ExamplePage>

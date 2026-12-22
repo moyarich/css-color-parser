@@ -9,7 +9,11 @@ description: "Extract unique colors, associate them with CSS custom properties, 
 
 import Example from "./DesignTokenExtraction";
 import source from "./DesignTokenExtraction.tsx?raw";
+import styles from "./DesignTokenExtraction.css?raw";
 
-<ExamplePage {...frontmatter} source={source}>
+<ExamplePage {...frontmatter} files={[
+  { name: "DesignTokenExtraction.tsx", value: source, language: "typescript" },
+  { name: "DesignTokenExtraction.css", value: styles, language: "css" },
+]}>
   <Example />
 </ExamplePage>

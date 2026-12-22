@@ -1,12 +1,14 @@
 import { useRef, useState } from "react";
-import { formatCssColor, type CssColorMatch } from "@moyarich/css-color-parser";
+import type { CssColorMatch } from "@moyarich/css-color-parser";
 import {
   CssColorEditor,
   extractMonacoCssColors,
 } from "@moyarich/css-color-parser-monaco";
 import type { editor } from "monaco-editor";
+import { ColorMatchList } from "../ColorMatchList";
+import "./MonacoExtraction.css";
 
-export default function MonacoExtraction({
+export function MonacoExtraction({
   source,
   title,
 }: {
@@ -83,35 +85,7 @@ export default function MonacoExtraction({
           </div>
         </div>
 
-        <ol className="match-list">
-          {matches.length ? (
-            matches.map((match, index) => (
-              <li
-                className="match-item"
-                key={`${match.start}-${match.end}-${index}`}
-              >
-                <button
-                  className="match-button"
-                  type="button"
-                  onClick={() => reveal(match)}
-                >
-                  <span
-                    className="swatch"
-                    style={{ background: formatCssColor(match.color) }}
-                  />
-                  <span className="match-content">
-                    <code>{match.value}</code>
-                    <span className="match-meta">
-                      {match.format} · [{match.start}, {match.end})
-                    </span>
-                  </span>
-                </button>
-              </li>
-            ))
-          ) : (
-            <li className="empty-state">No resolvable CSS colors found.</li>
-          )}
-        </ol>
+        <ColorMatchList matches={matches} onSelect={reveal} variant="editor" />
       </div>
     </div>
   );

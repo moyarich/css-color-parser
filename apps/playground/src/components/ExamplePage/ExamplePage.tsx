@@ -1,3 +1,4 @@
+import "./ExamplePage.css";
 import { useState, type ReactNode } from "react";
 import { CodeExample, type CodeExampleFile } from "../CodeExample/CodeExample";
 

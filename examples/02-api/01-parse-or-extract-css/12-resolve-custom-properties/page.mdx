@@ -9,7 +9,11 @@ description: "Resolve color custom properties, follow simple var() aliases, and 
 
 import Example from "./ResolveCustomProperties";
 import source from "./ResolveCustomProperties.tsx?raw";
+import styles from "./ResolveCustomProperties.css?raw";
 
-<ExamplePage {...frontmatter} source={source}>
+<ExamplePage {...frontmatter} files={[
+  { name: "ResolveCustomProperties.tsx", value: source, language: "typescript" },
+  { name: "ResolveCustomProperties.css", value: styles, language: "css" },
+]}>
   <Example />
 </ExamplePage>

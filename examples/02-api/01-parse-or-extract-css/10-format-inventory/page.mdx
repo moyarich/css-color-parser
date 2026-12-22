@@ -9,7 +9,11 @@ description: "Group extracted matches by parser format to create a quick migrati
 
 import Example from "./FormatInventory";
 import source from "./FormatInventory.tsx?raw";
+import styles from "./FormatInventory.css?raw";
 
-<ExamplePage {...frontmatter} source={source}>
+<ExamplePage {...frontmatter} files={[
+  { name: "FormatInventory.tsx", value: source, language: "typescript" },
+  { name: "FormatInventory.css", value: styles, language: "css" },
+]}>
   <Example />
 </ExamplePage>

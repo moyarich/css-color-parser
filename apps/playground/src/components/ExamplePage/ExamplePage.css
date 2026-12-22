@@ -1,0 +1,8 @@
+.usage-example {
+  display: grid;
+  --_mr-example-usage-gap: var(--mr-example-usage-gap, 18px);
+  gap: var(--_mr-example-usage-gap);
+  max-width: 880px;
+  margin: 0 auto;
+}
+.usage-message { color: var(--muted); font-size: 12px; }

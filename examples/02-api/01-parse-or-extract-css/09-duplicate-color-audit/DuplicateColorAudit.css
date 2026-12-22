@@ -1,0 +1,12 @@
+.duplicate-values {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.duplicate-values code {
+  padding: 4px 7px;
+  border-radius: 5px;
+  background: #f3f1fa;
+  font-size: 10px;
+}

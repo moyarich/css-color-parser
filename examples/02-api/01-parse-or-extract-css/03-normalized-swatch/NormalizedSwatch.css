@@ -1,0 +1,15 @@
+.swatch-result {
+  display: grid;
+  grid-template-columns: 120px minmax(0, 1fr);
+  gap: 18px;
+  align-items: center;
+  padding: 18px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: #fbfcff;
+}
+
+.swatch-result > div:last-child { display: grid; gap: 6px; }
+.swatch-result code { font-size: 11px; }
+.swatch-result span { color: var(--muted); font-size: 10px; }
+@media (max-width: 620px) { .swatch-result { grid-template-columns: 1fr; } }

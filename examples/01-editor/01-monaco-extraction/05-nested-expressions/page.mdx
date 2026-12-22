@@ -8,13 +8,17 @@ description: "Nested mixes and multiline color expressions."
 toc: true
 ---
 
-import MonacoExtraction from "../MonacoExtraction";
+import { MonacoExtraction } from "../../../../apps/playground/src/components/MonacoExtraction";
 import source from "./source";
 import sourceCode from "./source.ts?raw";
+import previewSource from "../../../../apps/playground/src/components/MonacoExtraction/MonacoExtraction.tsx?raw";
 
 <ExamplePage
   {...frontmatter}
-  source={sourceCode}
+  files={[
+    { name: "source.ts", value: sourceCode, language: "typescript" },
+    { name: "MonacoExtraction.tsx", value: previewSource, language: "typescript" },
+  ]}
   preview={<MonacoExtraction source={source} title={frontmatter.title} />}
 >
 

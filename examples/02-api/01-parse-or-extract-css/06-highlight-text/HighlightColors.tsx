@@ -1,5 +1,7 @@
+import "./HighlightColors.css";
+import { SourceInput } from "../../../../apps/playground/src/components/SourceInput";
 import { useMemo, useState } from "react";
-import { extractCssColors } from "@moyarich/css-color-parser";
+import { formatCssColor, extractCssColors } from "@moyarich/css-color-parser";
 
 const initialText = `The brand color is #635bff.
 Use rebeccapurple for headings and rgb(220 38 38) for errors.
@@ -20,7 +22,7 @@ export default function HighlightColors() {
 
       result.push({
         text: text.slice(match.start, match.end),
-        color: `rgba(${Math.round(match.color.red)}, ${Math.round(match.color.green)}, ${Math.round(match.color.blue)}, ${match.color.alpha})`,
+        color: formatCssColor(match.color),
       });
 
       cursor = match.end;
@@ -35,14 +37,7 @@ export default function HighlightColors() {
 
   return (
     <div className="usage-example">
-      <label htmlFor="arbitrary-text-source">Arbitrary text</label>
-      <textarea
-        id="arbitrary-text-source"
-        className="usage-textarea"
-        value={text}
-        onChange={(event) => setText(event.target.value)}
-        spellCheck={false}
-      />
+      <SourceInput label="Arbitrary text" value={text} onChange={setText} />
 
       <div
         className="highlight-output"
