@@ -1,3 +1,4 @@
+import "./CodeExample.css";
 import { useMemo, useState } from "react";
 import {
   CssColorEditor,
@@ -36,7 +37,7 @@ export function CodeExample({
   };
 
   return (
-    <div className="code-example">
+    <div className="code-example" role="group" aria-label={ariaLabel}>
       <button className="copy-button" type="button" onClick={copy}>
         {copied ? "Copied" : "Copy"}
       </button>

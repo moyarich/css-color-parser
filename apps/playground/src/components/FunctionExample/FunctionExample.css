@@ -1,0 +1,64 @@
+.api-parameters {
+  display: grid;
+  --_mr-function-example-parameter-gap: var(--mr-function-example-parameter-gap, 16px);
+  gap: var(--_mr-function-example-parameter-gap);
+}
+.api-parameters:has(.api-parameter:nth-child(2)) {
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+}
+.api-parameter {
+  min-width: 0;
+}
+.api-parameter input {
+  font-family: ui-monospace, SFMono-Regular, monospace;
+  font-size: 13px;
+  background: #fcfcfe;
+}
+.function-preview {
+  --_mr-function-example-max-width: var(--mr-function-example-max-width, 860px);
+  max-width: var(--_mr-function-example-max-width);
+  margin: auto;
+}
+.sample-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.sample-toolbar > span {
+  font-size: 12px;
+  color: var(--muted);
+  margin-right: 4px;
+}
+.sample-toolbar button {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 6px 11px;
+  background: white;
+  color: #464c5b;
+  font-size: 12px;
+}
+.sample-toolbar button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  background: #f2effc;
+}
+.api-parameter textarea {
+  width: 100%;
+  resize: vertical;
+  padding: 12px 14px;
+  border: 1px solid #d9deea;
+  border-radius: 8px;
+  font:
+    13px/1.6 ui-monospace,
+    monospace;
+  color: #292e40;
+  background: white;
+}
+.result-hint {
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--muted);
+}
+.function-preview > .output-panel { margin-top: 24px; }

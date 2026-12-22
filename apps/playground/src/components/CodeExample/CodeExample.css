@@ -1,0 +1,34 @@
+.code-example {
+  position: relative;
+  overflow: hidden;
+  --_mr-code-example-background: var(--mr-code-example-background, white);
+  background: var(--_mr-code-example-background);
+}
+.code-editor {
+  width: 100%;
+}
+.copy-button {
+  --_mr-code-example-copy-background: var(--mr-code-example-copy-background, #fff);
+  --_mr-code-example-copy-color: var(--mr-code-example-copy-color, #50566a);
+  --_mr-code-example-copy-border: var(--mr-code-example-copy-border, #dcdfea);
+  padding: 7px 12px;
+  border: 1px solid var(--_mr-code-example-copy-border);
+  border-radius: 6px;
+  background: var(--_mr-code-example-copy-background);
+  color: var(--_mr-code-example-copy-color);
+  font-size: 11px;
+  font-weight: 600;
+}
+.copy-button {
+  position: absolute;
+  z-index: 2;
+  top: 10px;
+  right: 10px;
+}
+.copy-button:hover {
+  background: #f1eefb;
+  border-color: #bdb1e4;
+}
+.code-example:has(.css-color-editor__tabs) .copy-button {
+  top: 7px;
+}

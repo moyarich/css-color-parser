@@ -1,3 +1,4 @@
+import "./CodeGroup.css";
 import { Children, isValidElement, type ReactNode } from "react";
 import { CodeExample, type CodeExampleFile } from "../CodeExample/CodeExample";
 

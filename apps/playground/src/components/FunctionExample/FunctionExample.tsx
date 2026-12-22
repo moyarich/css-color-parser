@@ -1,3 +1,4 @@
+import "./FunctionExample.css";
 import { useId, useState } from "react";
 import { OutputPanel } from "../OutputPanel";
 
