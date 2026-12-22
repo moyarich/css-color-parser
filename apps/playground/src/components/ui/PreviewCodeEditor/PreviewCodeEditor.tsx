@@ -352,7 +352,8 @@ export function PreviewCodeEditor<T = unknown>({
         setExpanded(false);
       }}
     >
-      <div ref={setOverlayHost} className="mf-preview-code-editor-overlay-host" />
+      {/* Subscribe to Monaco's generated theme without identifying the host as an editor. */}
+      <div ref={setOverlayHost} className="mf-preview-code-editor-overlay-host monaco-component" />
       <Preview
         title={title}
         className={
