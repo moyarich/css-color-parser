@@ -1,0 +1,10 @@
+.code-group {
+  --_mr-code-group-border: var(--mr-code-group-border, var(--line));
+  --_mr-code-group-radius: var(--mr-code-group-radius, 10px);
+  --_mr-code-group-background: var(--mr-code-group-background, white);
+  margin: 20px 0;
+  overflow: hidden;
+  border: 1px solid var(--_mr-code-group-border);
+  border-radius: var(--_mr-code-group-radius);
+  background: var(--_mr-code-group-background);
+}

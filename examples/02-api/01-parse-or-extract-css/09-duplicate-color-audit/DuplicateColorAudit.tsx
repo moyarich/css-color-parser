@@ -1,3 +1,7 @@
+import "./DuplicateColorAudit.css";
+import { colorKey } from "../../../../apps/playground/src/utils/colorIdentity";
+import { ColorPalette } from "../../../../apps/playground/src/components/ColorPalette";
+import { SourceInput } from "../../../../apps/playground/src/components/SourceInput";
 import { useMemo, useState } from "react";
 import { extractCssColors } from "@moyarich/css-color-parser";
 
@@ -10,20 +14,6 @@ const initialSource = `:root {
   --accent: #06c;
 }`;
 
-function keyOf(color: {
-  red: number;
-  green: number;
-  blue: number;
-  alpha: number;
-}) {
-  return [
-    Math.round(color.red),
-    Math.round(color.green),
-    Math.round(color.blue),
-    Number(color.alpha.toFixed(4)),
-  ].join(",");
-}
-
 export default function DuplicateColorAudit() {
   const [source, setSource] = useState(initialSource);
 
@@ -31,7 +21,7 @@ export default function DuplicateColorAudit() {
     const grouped = new Map<string, ReturnType<typeof extractCssColors>>();
 
     for (const match of extractCssColors(source)) {
-      const key = keyOf(match.color);
+      const key = colorKey(match.color);
       const entries = grouped.get(key) ?? [];
       entries.push(match);
       grouped.set(key, entries);
@@ -44,39 +34,26 @@ export default function DuplicateColorAudit() {
 
   return (
     <div className="usage-example">
-      <label htmlFor="duplicate-audit-source">CSS source</label>
-      <textarea
-        id="duplicate-audit-source"
-        className="usage-textarea"
-        value={source}
-        onChange={(event) => setSource(event.target.value)}
-        spellCheck={false}
-      />
+      <SourceInput label="CSS source" value={source} onChange={setSource} />
 
-      <div className="duplicate-groups">
-        {groups.length ? (
-          groups.map(({ key, entries }) => (
-            <article className="duplicate-group" key={key}>
-              <span
-                className="token-swatch"
-                style={{ background: entries[0]?.value }}
-              />
-              <div>
-                <strong>{entries.length} syntaxes resolve to one color</strong>
-                <div className="duplicate-values">
-                  {entries.map((entry) => (
-                    <code key={`${entry.start}-${entry.end}`}>
-                      {entry.value}
-                    </code>
-                  ))}
-                </div>
+      {groups.length ? (
+        <ColorPalette variant="list" items={groups.map(({ key, entries }) => ({
+          id: key,
+          color: entries[0]!.color,
+          content: (
+            <>
+              <strong>{entries.length} syntaxes resolve to one color</strong>
+              <div className="duplicate-values">
+                {entries.map((entry) => (
+                  <code key={`${entry.start}-${entry.end}`}>{entry.value}</code>
+                ))}
               </div>
-            </article>
-          ))
-        ) : (
-          <p className="usage-message">No duplicate resolved colors found.</p>
-        )}
-      </div>
+            </>
+          ),
+        }))} />
+      ) : (
+        <p className="usage-message">No duplicate resolved colors found.</p>
+      )}
     </div>
   );
 }

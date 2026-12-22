@@ -1,0 +1,22 @@
+.color-highlighted-text {
+  --_mr-color-highlighted-text-padding: var(--mr-color-highlighted-text-padding, 16px);
+  --_mr-color-highlighted-text-border: var(--mr-color-highlighted-text-border, var(--line));
+  --_mr-color-highlighted-text-radius: var(--mr-color-highlighted-text-radius, 9px);
+  --_mr-color-highlighted-text-background: var(--mr-color-highlighted-text-background, #fbfcff);
+  --_mr-color-highlighted-text-color: var(--mr-color-highlighted-text-color, #3f4658);
+  --_mr-color-highlighted-text-match-background: var(--mr-color-highlighted-text-match-background, #f4f1ff);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  padding: var(--_mr-color-highlighted-text-padding);
+  border: 1px solid var(--_mr-color-highlighted-text-border);
+  border-radius: var(--_mr-color-highlighted-text-radius);
+  background: var(--_mr-color-highlighted-text-background);
+  color: var(--_mr-color-highlighted-text-color);
+  font: 13px/1.8 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.color-highlighted-text__match {
+  padding: 1px 2px;
+  border-radius: 3px;
+  background: var(--_mr-color-highlighted-text-match-background);
+  color: inherit;
+}

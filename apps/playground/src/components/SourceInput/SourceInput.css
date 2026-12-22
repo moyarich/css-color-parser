@@ -1,0 +1,22 @@
+.source-input {
+  --_mr-source-input-background: var(--mr-source-input-background, #fcfcfe);
+  --_mr-source-input-color: var(--mr-source-input-color, #292e40);
+  --_mr-source-input-border: var(--mr-source-input-border, #d9deea);
+  --_mr-source-input-radius: var(--mr-source-input-radius, 8px);
+}
+.source-input__textarea {
+  display: block;
+  width: 100%;
+  --_mr-source-input-min-height: var(--mr-source-input-min-height, 170px);
+  min-height: var(--_mr-source-input-min-height);
+  resize: vertical;
+  padding: 14px;
+  border: 1px solid var(--_mr-source-input-border);
+  border-radius: var(--_mr-source-input-radius);
+  background: var(--_mr-source-input-background);
+  color: var(--_mr-source-input-color);
+  font: 12px/1.65 ui-monospace, SFMono-Regular, Consolas, monospace;
+}
+.source-input__textarea--compact {
+  --_mr-source-input-min-height: var(--mr-source-input-min-height, 92px);
+}

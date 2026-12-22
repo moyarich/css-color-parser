@@ -7,19 +7,23 @@ title: "Preview CSS mix-blend-mode with parsed colors"
 description: "Parse arbitrary CSS colors, serialize them back to normalized CSS, compare layer order, and generate a CSS-variable-driven blend."
 ---
 
-import Example from "./BlendModePreview";
-import componentSource from "./BlendModePreview.tsx?raw";
-import cssSource from "./BlendModePreview.css?raw";
+import Example from "./PreviewBlendMode";
+import exampleSource from "./PreviewBlendMode.tsx?raw";
+import componentSource from "../../../../apps/playground/src/components/PreviewBlendMode/PreviewBlendMode.tsx?raw";
+import helperSource from "../../../../apps/playground/src/components/PreviewBlendMode/blendMode.ts?raw";
+import cssSource from "../../../../apps/playground/src/components/PreviewBlendMode/PreviewBlendMode.css?raw";
 
 <ExamplePage
   {...frontmatter}
   files={[
+    { name: "example.tsx", value: exampleSource, language: "typescript" },
     {
-      name: "BlendModePreview.tsx",
+      name: "PreviewBlendMode.tsx",
       value: componentSource,
       language: "typescript",
     },
-    { name: "BlendModePreview.css", value: cssSource, language: "css" },
+    { name: "blendMode.ts", value: helperSource, language: "typescript" },
+    { name: "PreviewBlendMode.css", value: cssSource, language: "css" },
   ]}
 >
   <Example />

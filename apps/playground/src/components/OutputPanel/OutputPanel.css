@@ -1,0 +1,29 @@
+.output-panel {
+  --_mr-output-panel-gap: var(--mr-output-panel-gap, 8px);
+  --_mr-output-panel-label-margin: var(--mr-output-panel-label-margin, 0);
+  display: grid;
+  gap: var(--_mr-output-panel-gap);
+  min-width: 0;
+}
+.output-panel .output-label {
+  display: block;
+  font-size: 12px;
+  color: #51596d;
+  font-weight: 600;
+  margin: var(--_mr-output-panel-label-margin);
+}
+
+.output-panel pre {
+  --_mr-output-panel-background: var(--mr-output-panel-background, #f6f5fb);
+  --_mr-output-panel-color: var(--mr-output-panel-color, #59478f);
+  --_mr-output-panel-border: var(--mr-output-panel-border, #e3e1ed);
+  --_mr-output-panel-padding: var(--mr-output-panel-padding, 20px);
+  background: var(--_mr-output-panel-background);
+  color: var(--_mr-output-panel-color);
+  border-color: var(--_mr-output-panel-border);
+  padding: var(--_mr-output-panel-padding);
+}
+.output-panel pre.result-error {
+  --_mr-output-panel-background: var(--mr-output-panel-error-background, #fff2f2);
+  --_mr-output-panel-color: var(--mr-output-panel-error-color, #a02d34);
+}

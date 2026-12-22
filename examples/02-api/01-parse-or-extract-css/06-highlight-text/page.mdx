@@ -10,11 +10,17 @@ description: "Use exact UTF-16 source ranges to annotate every resolvable color 
 
 import Example from "./HighlightColors";
 import source from "./HighlightColors.tsx?raw";
+import componentSource from "../../../../apps/playground/src/components/ColorHighlightedText/ColorHighlightedText.tsx?raw";
+import styles from "../../../../apps/playground/src/components/ColorHighlightedText/ColorHighlightedText.css?raw";
 
 ## Why this is useful
 
 Because each match includes `start` and `end` offsets, callers can map colors back to the original source. That is useful for search results, documentation, source viewers, codemods, diagnostics, and syntax-aware highlighting outside an editor.
 
-<ExamplePage {...frontmatter} source={source}>
+<ExamplePage {...frontmatter} files={[
+  { name: "HighlightColors.tsx", value: source, language: "typescript" },
+  { name: "ColorHighlightedText.tsx", value: componentSource, language: "typescript" },
+  { name: "ColorHighlightedText.css", value: styles, language: "css" },
+]}>
   <Example />
 </ExamplePage>

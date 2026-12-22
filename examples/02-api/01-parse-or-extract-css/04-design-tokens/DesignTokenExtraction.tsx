@@ -1,5 +1,10 @@
+import "./DesignTokenExtraction.css";
+import { colorKey } from "../../../../apps/playground/src/utils/colorIdentity";
+import { OutputPanel } from "../../../../apps/playground/src/components/OutputPanel";
+import { ColorPalette } from "../../../../apps/playground/src/components/ColorPalette";
+import { SourceInput } from "../../../../apps/playground/src/components/SourceInput";
 import { useMemo, useState } from "react";
-import { extractCssColors } from "@moyarich/css-color-parser";
+import { formatCssColor, extractCssColors, type RgbaColor } from "@moyarich/css-color-parser";
 
 const initialSource = `:root {
   --brand: #635bff;
@@ -13,28 +18,6 @@ const initialSource = `:root {
 .card {
   border-color: hwb(210 12% 20%);
 }`;
-
-type Rgba = {
-  red: number;
-  green: number;
-  blue: number;
-  alpha: number;
-};
-
-function toCssColor(color: Rgba) {
-  return `rgb(${Math.round(color.red)} ${Math.round(color.green)} ${Math.round(
-    color.blue,
-  )}${color.alpha < 1 ? ` / ${Number(color.alpha.toFixed(3))}` : ""})`;
-}
-
-function colorKey(color: Rgba) {
-  return [
-    Math.round(color.red),
-    Math.round(color.green),
-    Math.round(color.blue),
-    Number(color.alpha.toFixed(4)),
-  ].join(",");
-}
 
 function findCustomProperty(source: string, start: number) {
   const before = source.slice(0, start);
@@ -53,7 +36,7 @@ export default function DesignTokenExtraction() {
     const groups = new Map<
       string,
       {
-        color: Rgba;
+        color: RgbaColor;
         format: string;
         values: Set<string>;
         names: Set<string>;
@@ -81,7 +64,7 @@ export default function DesignTokenExtraction() {
       ...group,
       names: [...group.names],
       values: [...group.values],
-      normalized: toCssColor(group.color),
+      normalized: formatCssColor(group.color),
       fallbackName: `--color-${index + 1}`,
     }));
 
@@ -99,44 +82,26 @@ export default function DesignTokenExtraction() {
 
   return (
     <div className="usage-example">
-      <label htmlFor="token-source">Stylesheet or :root block</label>
-      <textarea
-        id="token-source"
-        className="usage-textarea"
-        value={source}
-        onChange={(event) => setSource(event.target.value)}
-        spellCheck={false}
-      />
+      <SourceInput label="Stylesheet or :root block" value={source} onChange={setSource} />
 
       <div className="palette-summary">
         <strong>{palette.length} unique colors</strong>
         <span>Equivalent syntaxes are grouped by resolved RGBA.</span>
       </div>
 
-      <div className="token-grid">
-        {palette.map((item) => (
-          <article className="token-card" key={item.normalized}>
-            <span
-              className="token-swatch"
-              style={{ background: item.normalized }}
-            />
-            <div>
-              <strong>
-                {item.names.length ? item.names.join(", ") : item.fallbackName}
-              </strong>
-              <code>{item.normalized}</code>
-              <span>
-                {item.format} · {item.values.join(" · ")}
-              </span>
-            </div>
-          </article>
-        ))}
-      </div>
+      <ColorPalette items={palette.map((item) => ({
+        id: colorKey(item.color),
+        color: item.color,
+        content: (
+          <>
+            <strong>{item.names.length ? item.names.join(", ") : item.fallbackName}</strong>
+            <code>{item.normalized}</code>
+            <span>{item.format} · {item.values.join(" · ")}</span>
+          </>
+        ),
+      }))} />
 
-      <div className="generated-css">
-        <div className="output-label">Generated normalized theme CSS</div>
-        <pre>{generatedCss}</pre>
-      </div>
+      <OutputPanel label="Generated normalized theme CSS">{generatedCss}</OutputPanel>
     </div>
   );
 }

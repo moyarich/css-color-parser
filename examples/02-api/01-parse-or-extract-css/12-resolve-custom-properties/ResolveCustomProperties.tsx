@@ -1,5 +1,8 @@
+import "./ResolveCustomProperties.css";
+import { OutputPanel } from "../../../../apps/playground/src/components/OutputPanel";
+import { SourceInput } from "../../../../apps/playground/src/components/SourceInput";
 import { useMemo, useState } from "react";
-import { parseCssColor } from "@moyarich/css-color-parser";
+import { formatCssColor, parseCssColor } from "@moyarich/css-color-parser";
 
 const initialSource = `:root {
   --brand: oklch(60% 0.15 250);
@@ -17,17 +20,6 @@ const initialSource = `:root {
   color: var(--missing);
 }`;
 
-function toCssColor(color: {
-  red: number;
-  green: number;
-  blue: number;
-  alpha: number;
-}) {
-  return `rgb(${Math.round(color.red)} ${Math.round(color.green)} ${Math.round(
-    color.blue,
-  )}${color.alpha < 1 ? ` / ${Number(color.alpha.toFixed(3))}` : ""})`;
-}
-
 function collectCustomProperties(source: string) {
   const declarations = new Map<string, string>();
 
@@ -39,38 +31,17 @@ function collectCustomProperties(source: string) {
   return declarations;
 }
 
-function resolveVariable(
-  name: string,
-  declarations: Map<string, string>,
-  seen = new Set<string>(),
-): string | null {
-  if (seen.has(name)) return null;
-
-  const raw = declarations.get(name);
-  if (!raw) return null;
-
-  const parsed = parseCssColor(raw);
-  if (parsed) return toCssColor(parsed.color);
-
-  const variable = raw.match(/^var\((--[\w-]+)\)$/);
-  if (!variable?.[1]) return null;
-
-  const nextSeen = new Set(seen);
-  nextSeen.add(name);
-
-  return resolveVariable(variable[1], declarations, nextSeen);
-}
-
 export default function ResolveCustomProperties() {
   const [source, setSource] = useState(initialSource);
 
   const result = useMemo(() => {
     const declarations = collectCustomProperties(source);
+    const customProperties = Object.fromEntries(declarations);
     const resolved = new Map<string, string>();
 
     for (const name of declarations.keys()) {
-      const value = resolveVariable(name, declarations);
-      if (value) resolved.set(name, value);
+      const parsed = parseCssColor(`var(${name})`, { customProperties });
+      if (parsed) resolved.set(name, formatCssColor(parsed.color));
     }
 
     const output = source.replace(
@@ -86,14 +57,7 @@ export default function ResolveCustomProperties() {
 
   return (
     <div className="usage-example">
-      <label htmlFor="resolve-custom-properties-source">CSS source</label>
-      <textarea
-        id="resolve-custom-properties-source"
-        className="usage-textarea"
-        value={source}
-        onChange={(event) => setSource(event.target.value)}
-        spellCheck={false}
-      />
+      <SourceInput label="CSS source" value={source} onChange={setSource} />
 
       <div className="resolved-properties">
         {result.resolved.map(([name, value]) => (
@@ -105,8 +69,7 @@ export default function ResolveCustomProperties() {
         ))}
       </div>
 
-      <div className="output-label">CSS with resolvable variables inlined</div>
-      <pre>{result.output}</pre>
+      <OutputPanel label="CSS with resolvable variables inlined">{result.output}</OutputPanel>
     </div>
   );
 }

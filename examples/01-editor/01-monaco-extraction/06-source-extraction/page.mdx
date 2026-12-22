@@ -8,14 +8,18 @@ description: "Multiple colors, gradients, offsets, and UTF-16 source positions."
 toc: true
 ---
 
-import MonacoExtraction from "../MonacoExtraction";
+import { PreviewMonacoExtraction } from "../../../../apps/playground/src/components/PreviewMonacoExtraction";
 import source from "./source";
 import sourceCode from "./source.ts?raw";
+import previewSource from "../../../../apps/playground/src/components/PreviewMonacoExtraction/PreviewMonacoExtraction.tsx?raw";
 
 <ExamplePage
   {...frontmatter}
-  source={sourceCode}
-  preview={<MonacoExtraction source={source} title={frontmatter.title} />}
+  files={[
+    { name: "source.ts", value: sourceCode, language: "typescript" },
+    { name: "PreviewMonacoExtraction.tsx", value: previewSource, language: "typescript" },
+  ]}
+  preview={<PreviewMonacoExtraction source={source} title={frontmatter.title} />}
 >
 
 ## Extraction behavior

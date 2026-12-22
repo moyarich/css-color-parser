@@ -1,3 +1,5 @@
+import "./FormatInventory.css";
+import { SourceInput } from "../../../../apps/playground/src/components/SourceInput";
 import { useMemo, useState } from "react";
 import { extractCssColors } from "@moyarich/css-color-parser";
 
@@ -30,14 +32,7 @@ export default function FormatInventory() {
 
   return (
     <div className="usage-example">
-      <label htmlFor="format-inventory-source">CSS source</label>
-      <textarea
-        id="format-inventory-source"
-        className="usage-textarea"
-        value={source}
-        onChange={(event) => setSource(event.target.value)}
-        spellCheck={false}
-      />
+      <SourceInput label="CSS source" value={source} onChange={setSource} />
 
       <div className="format-inventory">
         {inventory.map(({ format, count }) => (

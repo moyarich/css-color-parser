@@ -1,3 +1,4 @@
+import "./CodeExample.css";
 import { useMemo, useState } from "react";
 import {
   CssColorEditor,
@@ -6,15 +7,13 @@ import {
 
 export type CodeExampleFile = CssColorEditorFile;
 
-export function CodeExample({
-  value,
-  files,
-  ariaLabel,
-}: {
+export interface CodeExampleProps {
   value?: string;
   files?: readonly CodeExampleFile[];
   ariaLabel: string;
-}) {
+}
+
+export function CodeExample({ value, files, ariaLabel }: CodeExampleProps) {
   const sourceFiles = useMemo<readonly CodeExampleFile[]>(
     () =>
       files?.length
@@ -36,7 +35,7 @@ export function CodeExample({
   };
 
   return (
-    <div className="code-example">
+    <div className="code-example" role="group" aria-label={ariaLabel}>
       <button className="copy-button" type="button" onClick={copy}>
         {copied ? "Copied" : "Copy"}
       </button>

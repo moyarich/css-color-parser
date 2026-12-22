@@ -1,0 +1,111 @@
+.example-source {
+  position: relative;
+  --_mr-example-source-height: var(
+    --mr-example-source-height,
+    var(--mr-example-page-source-height, 122px)
+  );
+  --_mr-example-source-background: var(--mr-example-source-background, #fafbfe);
+  --_mr-example-source-border: var(--mr-example-source-border, var(--line));
+  --_mr-example-source-fade-end: var(--mr-example-source-fade-end, 85%);
+  --_mr-example-source-expanded-padding: var(
+    --mr-example-source-expanded-padding,
+    10px
+  );
+  --_mr-example-source-button-offset: var(
+    --mr-example-source-button-offset,
+    18px
+  );
+  --_mr-example-source-button-gap: var(--mr-example-source-button-gap, 12px);
+  --_mr-example-source-button-padding: var(
+    --mr-example-source-button-padding,
+    7px 12px
+  );
+  --_mr-example-source-button-radius: var(
+    --mr-example-source-button-radius,
+    6px
+  );
+  --_mr-example-source-button-border: var(
+    --mr-example-source-button-border,
+    #dcdfea
+  );
+  --_mr-example-source-button-background: var(
+    --mr-example-source-button-background,
+    #fff
+  );
+  --_mr-example-source-button-color: var(
+    --mr-example-source-button-color,
+    #50566a
+  );
+  --_mr-example-source-button-font-size: var(
+    --mr-example-source-button-font-size,
+    11px
+  );
+  --_mr-example-source-button-font-weight: var(
+    --mr-example-source-button-font-weight,
+    600
+  );
+  --_mr-example-source-button-shadow: var(
+    --mr-example-source-button-shadow,
+    0 2px 4px #22222205
+  );
+  --_mr-example-source-button-hover-background: var(
+    --mr-example-source-button-hover-background,
+    #f1eefb
+  );
+  --_mr-example-source-button-hover-border: var(
+    --mr-example-source-button-hover-border,
+    #bdb1e4
+  );
+  --_mr-example-source-button-hover-color: var(
+    --mr-example-source-button-hover-color,
+    var(--_mr-example-source-button-color)
+  );
+  max-height: var(--_mr-example-source-height);
+  overflow: hidden;
+  border-top: 1px solid var(--_mr-example-source-border);
+  background: var(--_mr-example-source-background);
+}
+.example-source.is-expanded {
+  max-height: none;
+  padding-bottom: var(--_mr-example-source-expanded-padding);
+}
+.example-source:not(.is-expanded) .copy-button {
+  visibility: hidden;
+}
+.example-source .source-fade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    transparent,
+    var(--_mr-example-source-background) var(--_mr-example-source-fade-end)
+  );
+}
+.example-source .view-code-button {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  bottom: var(--_mr-example-source-button-offset);
+  transform: translateX(-50%);
+  padding: var(--_mr-example-source-button-padding);
+  border: 1px solid var(--_mr-example-source-button-border);
+  border-radius: var(--_mr-example-source-button-radius);
+  background: var(--_mr-example-source-button-background);
+  color: var(--_mr-example-source-button-color);
+  font-size: var(--_mr-example-source-button-font-size);
+  font-weight: var(--_mr-example-source-button-font-weight);
+  box-shadow: var(--_mr-example-source-button-shadow);
+}
+.example-source .view-code-button:hover {
+  background: var(--_mr-example-source-button-hover-background);
+  border-color: var(--_mr-example-source-button-hover-border);
+  color: var(--_mr-example-source-button-hover-color);
+}
+.example-source.is-expanded .view-code-button {
+  position: relative;
+  display: block;
+  left: auto;
+  bottom: auto;
+  transform: none;
+  margin: var(--_mr-example-source-button-gap) auto 0;
+}

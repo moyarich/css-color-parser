@@ -1,0 +1,108 @@
+.usage-example {
+  display: grid;
+  --_mr-example-usage-gap: var(--mr-example-usage-gap, 18px);
+  gap: var(--_mr-example-usage-gap);
+  max-width: 880px;
+  margin: 0 auto;
+}
+.usage-message { color: var(--muted); font-size: 12px; }
+
+.live-dot {
+  display: inline-block;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #419b78;
+  margin-right: 7px;
+  vertical-align: middle;
+}
+.example-heading {
+  margin-bottom: 18px;
+}
+.example-heading h1 {
+  margin: 0;
+  font-size: clamp(25px, 2.1vw, 30px);
+  line-height: 1.2;
+  letter-spacing: -0.75px;
+  font-weight: 620;
+}
+.section-description {
+  font-size: 13.5px;
+  line-height: 1.65;
+  color: var(--muted);
+  margin: 8px 0 0;
+  max-width: 760px;
+}
+.example-demo {
+  --_mr-example-page-border: var(--mr-example-page-border, var(--line));
+  --_mr-example-page-radius: var(--mr-example-page-radius, 12px);
+  --_mr-example-page-background: var(--mr-example-page-background, white);
+  overflow: hidden;
+  border: 1px solid var(--_mr-example-page-border);
+  border-radius: var(--_mr-example-page-radius);
+  background: var(--_mr-example-page-background);
+  box-shadow: 0 4px 20px #29244304;
+}
+.preview-toolbar {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 22px;
+  border-bottom: 1px solid var(--line);
+  font-size: 11px;
+  color: #555e70;
+}
+.preview-toolbar > span:last-child {
+  color: #737b8b;
+  font-size: 10px;
+}
+.example-preview {
+  --_mr-example-page-preview-padding: var(--mr-example-page-preview-padding, 24px);
+  --_mr-example-page-preview-min-height: var(--mr-example-page-preview-min-height, 280px);
+  padding: var(--_mr-example-page-preview-padding);
+  min-height: var(--_mr-example-page-preview-min-height);
+}
+.example-details {
+  max-width: 780px;
+  margin: 0 0 24px;
+}
+
+.example-details h2 {
+  margin: 22px 0 7px;
+  color: #34394a;
+  font-size: 17px;
+  line-height: 1.35;
+  font-weight: 600;
+  letter-spacing: -0.25px;
+}
+
+.example-details h3 {
+  margin: 18px 0 6px;
+  color: #3d4353;
+  font-size: 14.5px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+
+.example-details p {
+  margin: 0 0 12px;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.7;
+}
+@media (max-width: 760px) {
+  .example-heading h1 {
+    font-size: 25px;
+  }
+  .example-preview {
+    --_mr-example-page-preview-padding: var(--mr-example-page-preview-padding, 18px);
+  }
+}
+@media (max-width: 420px) {
+  .preview-toolbar {
+    padding: 12px 16px;
+  }
+  .preview-toolbar > span:last-child {
+    display: none;
+  }
+}

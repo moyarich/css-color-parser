@@ -1,0 +1,28 @@
+.color-swatch {
+  --_mr-color-swatch-size: var(--mr-color-swatch-size, 34px);
+  --_mr-color-swatch-radius: var(--mr-color-swatch-radius, 7px);
+  --_mr-color-swatch-border: var(--mr-color-swatch-border, #00000012);
+  display: inline-block;
+  flex: 0 0 auto;
+  width: var(--_mr-color-swatch-size);
+  height: var(--_mr-color-swatch-size);
+  border: 1px solid var(--_mr-color-swatch-border);
+  border-radius: var(--_mr-color-swatch-radius);
+}
+.color-swatch--small {
+  --_mr-color-swatch-size: var(--mr-color-swatch-size, 30px);
+}
+.color-swatch--tile {
+  width: 100%;
+  --_mr-color-swatch-height: var(--mr-color-swatch-height, 64px);
+  height: var(--_mr-color-swatch-height);
+}
+.color-swatch--preview {
+  width: 100%;
+  --_mr-color-swatch-height: var(--mr-color-swatch-height, 92px);
+  height: var(--_mr-color-swatch-height);
+  --_mr-color-swatch-radius: var(--mr-color-swatch-radius, 10px);
+}
+@media (max-width: 620px) {
+  .color-swatch--preview { --_mr-color-swatch-height: var(--mr-color-swatch-height, 80px); }
+}
