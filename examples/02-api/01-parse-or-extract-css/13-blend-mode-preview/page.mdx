@@ -8,17 +8,21 @@ description: "Parse arbitrary CSS colors, serialize them back to normalized CSS,
 ---
 
 import Example from "./BlendModePreview";
-import componentSource from "./BlendModePreview.tsx?raw";
-import cssSource from "./BlendModePreview.css?raw";
+import exampleSource from "./BlendModePreview.tsx?raw";
+import componentSource from "../../../../apps/playground/src/components/BlendModePreview/BlendModePreview.tsx?raw";
+import helperSource from "../../../../apps/playground/src/components/BlendModePreview/blendMode.ts?raw";
+import cssSource from "../../../../apps/playground/src/components/BlendModePreview/BlendModePreview.css?raw";
 
 <ExamplePage
   {...frontmatter}
   files={[
+    { name: "example.tsx", value: exampleSource, language: "typescript" },
     {
       name: "BlendModePreview.tsx",
       value: componentSource,
       language: "typescript",
     },
+    { name: "blendMode.ts", value: helperSource, language: "typescript" },
     { name: "BlendModePreview.css", value: cssSource, language: "css" },
   ]}
 >
