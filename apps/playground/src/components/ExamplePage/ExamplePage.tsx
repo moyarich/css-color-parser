@@ -10,6 +10,8 @@ export function ExamplePage({
   files,
   preview,
   children,
+  showPreviewToolbar = true,
+  previewToolbar,
 }: {
   eyebrow: string;
   title: string;
@@ -19,10 +21,20 @@ export function ExamplePage({
   toc?: boolean;
   preview?: ReactNode;
   children: ReactNode;
+  showPreviewToolbar?: boolean;
+  previewToolbar?: ReactNode;
 }) {
   const [showCode, setShowCode] = useState(false);
   const previewContent = preview ?? children;
   const details = preview ? children : null;
+
+  if (showPreviewToolbar && !previewToolbar) {
+    previewToolbar = (
+      <span>
+        <span className="live-dot" /> Interactive preview
+      </span>
+    );
+  }
 
   return (
     <>
@@ -35,12 +47,11 @@ export function ExamplePage({
       {details && <div className="example-details">{details}</div>}
 
       <div className="example-demo">
-        <div className="preview-toolbar">
-          <span>
-            <span className="live-dot" /> Interactive preview
-          </span>
-        </div>
+        {showPreviewToolbar && (
+          <div className="preview-toolbar">{previewToolbar}</div>
+        )}
         <div className="example-preview">{previewContent}</div>
+        // sub component ExampleSource
         <div className={`example-source${showCode ? " is-expanded" : ""}`}>
           <CodeExample
             value={source}

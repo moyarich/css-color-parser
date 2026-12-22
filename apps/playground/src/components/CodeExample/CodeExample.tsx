@@ -7,15 +7,13 @@ import {
 
 export type CodeExampleFile = CssColorEditorFile;
 
-export function CodeExample({
-  value,
-  files,
-  ariaLabel,
-}: {
+export interface CodeExampleProps {
   value?: string;
   files?: readonly CodeExampleFile[];
   ariaLabel: string;
-}) {
+}
+
+export function CodeExample({ value, files, ariaLabel }: CodeExampleProps) {
   const sourceFiles = useMemo<readonly CodeExampleFile[]>(
     () =>
       files?.length
