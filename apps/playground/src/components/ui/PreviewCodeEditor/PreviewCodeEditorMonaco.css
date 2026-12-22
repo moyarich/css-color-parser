@@ -31,7 +31,7 @@
 }
 
 /* Keep the overflow host in the dialog's top layer without consuming space. */
-.mf-preview-code-editor-overlay-host {
+.mf-preview-code-editor-overlay-host.monaco-editor {
   position: fixed;
   inset: 0;
   pointer-events: none;
