@@ -10,8 +10,8 @@ description: "Parse one CSS color value, normalize its channels, and use the res
 
 import Example from "./NormalizedSwatch";
 import source from "./NormalizedSwatch.tsx?raw";
-import componentSource from "../../../../apps/playground/src/components/NormalizedColorPreview/NormalizedColorPreview.tsx?raw";
-import styles from "../../../../apps/playground/src/components/NormalizedColorPreview/NormalizedColorPreview.css?raw";
+import componentSource from "../../../../apps/playground/src/components/PreviewNormalizedColor/PreviewNormalizedColor.tsx?raw";
+import styles from "../../../../apps/playground/src/components/PreviewNormalizedColor/PreviewNormalizedColor.css?raw";
 
 ## Why this is useful
 
@@ -19,8 +19,8 @@ A color input often needs more than validation. Once `parseCssColor()` resolves 
 
 <ExamplePage {...frontmatter} files={[
   { name: "NormalizedSwatch.tsx", value: source, language: "typescript" },
-  { name: "NormalizedColorPreview.tsx", value: componentSource, language: "typescript" },
-  { name: "NormalizedColorPreview.css", value: styles, language: "css" },
+  { name: "PreviewNormalizedColor.tsx", value: componentSource, language: "typescript" },
+  { name: "PreviewNormalizedColor.css", value: styles, language: "css" },
 ]}>
   <Example />
 </ExamplePage>

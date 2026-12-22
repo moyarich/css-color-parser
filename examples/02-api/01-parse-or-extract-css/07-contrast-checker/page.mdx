@@ -10,16 +10,16 @@ description: "Resolve two opaque CSS colors to RGBA channels, then use those cha
 import Example from "./ContrastChecker";
 import source from "./ContrastChecker.tsx?raw";
 import styles from "./ContrastChecker.css?raw";
-import componentSource from "../../../../apps/playground/src/components/ContrastPreview/ContrastPreview.tsx?raw";
-import componentStyles from "../../../../apps/playground/src/components/ContrastPreview/ContrastPreview.css?raw";
+import componentSource from "../../../../apps/playground/src/components/PreviewContrast/PreviewContrast.tsx?raw";
+import componentStyles from "../../../../apps/playground/src/components/PreviewContrast/PreviewContrast.css?raw";
 import ratioSource from "./contrastRatio.ts?raw";
 
 <ExamplePage {...frontmatter} files={[
   { name: "ContrastChecker.tsx", value: source, language: "typescript" },
   { name: "contrastRatio.ts", value: ratioSource, language: "typescript" },
   { name: "ContrastChecker.css", value: styles, language: "css" },
-  { name: "ContrastPreview.tsx", value: componentSource, language: "typescript" },
-  { name: "ContrastPreview.css", value: componentStyles, language: "css" },
+  { name: "PreviewContrast.tsx", value: componentSource, language: "typescript" },
+  { name: "PreviewContrast.css", value: componentStyles, language: "css" },
 ]}>
   <Example />
 </ExamplePage>
