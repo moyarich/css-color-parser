@@ -12,29 +12,39 @@
     "preview": "vite preview",
     "pretypecheck": "npm run prepare:workspace-deps",
     "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run build"
+    "check": "npm run typecheck && npm test && npm run build",
+    "test": "node --test tests/*.test.mjs"
   },
   "dependencies": {
     "@mdx-js/react": "^3.1.1",
     "@monaco-editor/react": "^4.7.0",
+    "@moyarich/console": "^0.3.0",
+    "@moyarich/console-addon-data-export": "^0.3.0",
+    "@moyarich/console-addon-filtering": "^0.3.0",
+    "@moyarich/console-addon-search": "^0.3.0",
     "@moyarich/css-color-parser": "^0.2.0",
     "@moyarich/css-color-parser-monaco": "^0.1.0",
-    "monaco-editor": "^0.56.0",
+    "@moyarich/moyaforge-monaco": "^0.1.4",
+    "lucide-react": "^1.56.0",
+    "mermaid": "12.2.0",
+    "monaco-editor": "^0.58.0",
+    "quickjs-emscripten": "^0.31.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "react-router-dom": "^7.18.8"
+    "react-router-dom": "^7.18.8",
+    "shiki": "^4.5.0",
+    "sucrase": "^3.35.1"
   },
   "devDependencies": {
+    "@mdx-js/mdx": "^3.1.1",
     "@mdx-js/rollup": "^3.1.1",
+    "@moyarich/moyaforge-mdx": "^0.1.4",
+    "@shikijs/rehype": "^4.7.0",
     "@stefanprobst/rehype-extract-toc": "^3.0.0",
     "@types/react": "^19.3.4",
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.1",
-    "rehype-slug": "^6.0.0",
-    "remark-directive": "^4.0.0",
-    "remark-frontmatter": "^5.0.0",
-    "remark-gfm": "^4.0.1",
-    "remark-mdx-frontmatter": "^6.0.0",
+    "esbuild": "^0.27.7",
     "typescript": "^5.9.3",
     "vite": "^8.4.5"
   }
