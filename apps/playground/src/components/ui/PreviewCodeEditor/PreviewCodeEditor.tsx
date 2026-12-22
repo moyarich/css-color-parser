@@ -342,7 +342,7 @@ export function PreviewCodeEditor<T = unknown>({
         setExpanded(false);
       }}
     >
-      <div ref={setOverlayHost} className="mf-preview-code-editor-overlay-host" />
+      <div ref={setOverlayHost} className="monaco-editor mf-preview-code-editor-overlay-host" />
       <Preview
         title={title}
         className={
