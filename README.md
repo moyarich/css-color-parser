@@ -339,7 +339,7 @@ npm run build
 npm run check
 ```
 
-`npm test` runs the parser's unit tests. `npm run check` validates each workspace that provides a `check` script.
+`npm test` runs the parser's unit tests. `npm run build` builds the packages and playground, while `npm run typecheck` includes the playground and its examples. Use `npm run build:packages` for a package-only build. `npm run check` validates each workspace that provides a `check` script.
 
 ## License
 
