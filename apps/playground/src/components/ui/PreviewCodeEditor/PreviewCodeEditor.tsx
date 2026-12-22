@@ -156,6 +156,7 @@ export function PreviewCodeEditor<T = unknown>({
   const [layout, setLayout] = useState<"editor" | "split" | "preview">("split");
   const [expanded, setExpanded] = useState(false);
   const workspaceDialog = useRef<HTMLDialogElement>(null);
+  const [editorMounted, setEditorMounted] = useState(false);
   const [overlayHost, setOverlayHost] = useState<HTMLDivElement | null>(null);
   const expandButton = useRef<HTMLButtonElement>(null);
   useLayoutEffect(() => {
@@ -296,13 +297,21 @@ export function PreviewCodeEditor<T = unknown>({
         if (explicit) clear();
       }}
       height="100%"
+      onMount={(instance) => {
+        setEditorMounted(true);
+        instance.onDidDispose(() => setEditorMounted(false));
+      }}
       options={{
         fixedOverflowWidgets: true,
         // External overflow widgets share the document stylesheet and dialog theme.
         useShadowDOM: false,
-        overflowWidgetsDomNode: overlayHost ?? undefined,
         automaticLayout: true,
         ...options,
+        // Monaco consumes the host at creation. updateOptions would deep-clone
+        // the DOM node and recurse through React's circular references.
+        overflowWidgetsDomNode: editorMounted
+          ? undefined
+          : (options?.overflowWidgetsDomNode ?? overlayHost ?? undefined),
       }}
       showBreadcrumbs={showBreadcrumbs}
       renderBreadcrumbs={renderBreadcrumbs}
