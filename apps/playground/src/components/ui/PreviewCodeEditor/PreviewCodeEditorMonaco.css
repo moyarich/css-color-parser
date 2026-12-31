@@ -1,0 +1,241 @@
+/* The overflow host is a sibling of the clipped workspace and remains in
+   the dialog's top layer when the workspace is expanded. */
+.mf-preview-code-editor-overlay-host {
+  position: fixed;
+  inset: 0;
+  overflow: visible;
+  pointer-events: none;
+  z-index: var(
+    --mr-monaco-overlay-z-index,
+    var(--mf-preview-code-editor-menu-z-index, 100)
+  );
+}
+.mf-preview-code-editor-overlay-host > * {
+  pointer-events: auto;
+}
+.mf-preview-code-editor-overlay-host > :is(
+  .overflowingContentWidgets,
+  .overflowingOverlayWidgets
+) {
+  pointer-events: none;
+}
+.mf-preview-code-editor-overlay-host > :is(
+  .overflowingContentWidgets,
+  .overflowingOverlayWidgets
+) > * {
+  pointer-events: auto;
+}
+
+/* Monaco sets the context view's position and z-index inline. Lift the
+   containing panel instead, including when both classes are on one node. */
+.mf-preview-code-editor:has(
+  .context-view.monaco-menu-container,
+  .context-view .monaco-menu-container
+),
+.mf-preview-code-editor :is(
+  .mf-preview-code-editor-live,
+  .mf-resizable-panel,
+  .mf-editor-container,
+  .mf-editor-content,
+  .mf-tabs-content
+):has(.context-view.monaco-menu-container, .context-view .monaco-menu-container) {
+  overflow: visible;
+}
+.mf-preview-code-editor .mf-resizable-panel:has(
+  .context-view.monaco-menu-container,
+  .context-view .monaco-menu-container
+) {
+  z-index: var(--mf-preview-code-editor-menu-z-index, 100);
+}
+
+/* Compatibility palette for the installed Monaco package. Resolve
+   native menu colors on the parent, not where --vscode-* variables are assigned. */
+:is(
+  .mf-preview-code-editor-dialog,
+  .mf-preview-code-editor-dialog .monaco-editor:not(.shadow-root-host),
+  .mf-preview-code-editor-overlay-host:not(.mf-monaco-overflow),
+  .mf-preview-code-editor-dialog .monaco-menu-container:not(.shadow-root-host)
+) {
+  --_mf-monaco-menu-background: var(
+    --vscode-menu-background,
+    var(--vscode-editorWidget-background, Canvas)
+  );
+  --_mf-monaco-menu-foreground: var(
+    --vscode-menu-foreground,
+    var(--vscode-editorWidget-foreground, CanvasText)
+  );
+  --_mf-monaco-menu-border: var(
+    --vscode-menu-border,
+    var(--vscode-contrastBorder, GrayText)
+  );
+  --_mf-monaco-menu-selection-background: var(
+    --vscode-menu-selectionBackground,
+    var(--vscode-list-activeSelectionBackground, Highlight)
+  );
+  --_mf-monaco-menu-selection-foreground: var(
+    --vscode-menu-selectionForeground,
+    var(--vscode-list-activeSelectionForeground, HighlightText)
+  );
+  --_mf-monaco-menu-separator: var(
+    --vscode-menu-separatorBackground,
+    var(--_mf-monaco-menu-border)
+  );
+  --_mf-monaco-shadow-color: var(
+    --mf-preview-code-editor-widget-shadow-color,
+    var(--mr-monaco-menu-shadow-color, var(--vscode-widget-shadow, transparent))
+  );
+  --_mf-monaco-shadow: var(
+    --vscode-shadow-lg,
+    0 4px 16px var(--_mf-monaco-shadow-color)
+  );
+}
+
+/* Apply consumer menu overrides at the shadow boundary. The native
+   aliases above are inherited, so there is no circular var() reference. */
+.mf-preview-code-editor-dialog :where(.shadow-root-host):not(.mf-monaco-overflow > *) {
+  --vscode-menu-background: var(
+    --mf-preview-code-editor-menu-background,
+    var(--mr-monaco-menu-background, var(--_mf-monaco-menu-background))
+  );
+  --vscode-menu-foreground: var(
+    --mf-preview-code-editor-menu-foreground,
+    var(--mr-monaco-menu-foreground, var(--_mf-monaco-menu-foreground))
+  );
+  --vscode-menu-border: var(
+    --mf-preview-code-editor-menu-border,
+    var(--mr-monaco-menu-border, var(--_mf-monaco-menu-border))
+  );
+  --vscode-menu-selectionBackground: var(
+    --mr-monaco-menu-selection-background,
+    var(--_mf-monaco-menu-selection-background)
+  );
+  --vscode-menu-selectionForeground: var(
+    --mr-monaco-menu-selection-foreground,
+    var(--_mf-monaco-menu-selection-foreground)
+  );
+  --vscode-menu-separatorBackground: var(
+    --mr-monaco-menu-separator-background,
+    var(--_mf-monaco-menu-separator)
+  );
+  --vscode-widget-shadow: var(--_mf-monaco-shadow-color);
+  font: var(--mr-monaco-menu-font, 12px/normal system-ui, sans-serif);
+}
+
+/* Include both inline and detached menus; don't change Monaco's positioning. */
+.mf-preview-code-editor-dialog .monaco-menu-container {
+  background-color: var(
+    --mf-preview-code-editor-menu-background,
+    var(--mr-monaco-menu-background, var(--_mf-monaco-menu-background))
+  );
+  color: var(
+    --mf-preview-code-editor-menu-foreground,
+    var(--mr-monaco-menu-foreground, var(--_mf-monaco-menu-foreground))
+  );
+  border: 1px solid var(
+    --mf-preview-code-editor-menu-border,
+    var(--mr-monaco-menu-border, var(--_mf-monaco-menu-border))
+  );
+  border-radius: var(--mf-preview-code-editor-menu-radius, 0.375rem);
+  box-shadow: var(--mf-preview-code-editor-menu-shadow, var(--_mf-monaco-shadow));
+}
+
+/* Keep legacy detached widget styling scoped to this workspace. Native
+   hover colors remain distinct from menu colors. Monaco owns picker layout. */
+:where(.mf-preview-code-editor-dialog) :is(.monaco-resizable-hover, .monaco-hover) {
+  --_mf-monaco-hover-background: var(
+    --vscode-editorHoverWidget-background,
+    var(--vscode-editorWidget-background, Canvas)
+  );
+  --_mf-monaco-hover-border: var(
+    --vscode-editorHoverWidget-border,
+    var(
+      --vscode-editorWidget-border,
+      var(--vscode-contrastBorder, GrayText)
+    )
+  );
+  background-color: var(
+    --mf-preview-code-editor-widget-background,
+    var(--_mf-monaco-hover-background)
+  );
+  color: var(
+    --mf-preview-code-editor-widget-foreground,
+    var(
+      --vscode-editorHoverWidget-foreground,
+      var(
+        --vscode-editorWidget-foreground,
+        var(--vscode-editor-foreground, CanvasText)
+      )
+    )
+  );
+  border: 1px solid var(
+    --mf-preview-code-editor-widget-border,
+    var(--_mf-monaco-hover-border)
+  );
+  border-radius: var(
+    --mf-preview-code-editor-widget-radius,
+    var(--mr-monaco-widget-radius, 0.375rem)
+  );
+  box-shadow: var(--_mf-monaco-shadow);
+}
+:where(.mf-preview-code-editor-dialog) .monaco-resizable-hover {
+  box-sizing: content-box;
+}
+:where(.mf-preview-code-editor-dialog) .monaco-resizable-hover > .monaco-hover {
+  overflow: hidden;
+  border: 0;
+  box-shadow: none;
+}
+:where(.mf-preview-code-editor-dialog) .monaco-hover {
+  font-family: var(--mf-preview-code-editor-widget-font-family, system-ui, sans-serif);
+  font-size: var(--mf-preview-code-editor-widget-font-size, 13px);
+  font-weight: 400;
+  line-height: 1.5;
+}
+:where(.mf-preview-code-editor-dialog) .monaco-hover .hover-row .hover-contents {
+  padding: 4px 8px;
+}
+:where(.mf-preview-code-editor-dialog) .monaco-hover .hover-row + .hover-row {
+  border-block-start: 1px solid var(
+    --mf-preview-code-editor-widget-border,
+    var(--_mf-monaco-hover-border)
+  );
+}
+:where(.mf-preview-code-editor-dialog) .monaco-hover .markdown-hover p {
+  margin: 0;
+  font: inherit;
+}
+:where(.mf-preview-code-editor-dialog) .monaco-hover .markdown-hover p + p {
+  margin-block-start: 0.5em;
+}
+:where(.mf-preview-code-editor-dialog) .monaco-hover a {
+  color: var(--vscode-textLink-foreground, LinkText);
+}
+:where(.mf-preview-code-editor-dialog) .monaco-hover a:hover {
+  color: var(
+    --vscode-textLink-activeForeground,
+    var(--vscode-textLink-foreground, LinkText)
+  );
+}
+:where(.mf-preview-code-editor-dialog) .monaco-hover .hover-row.status-bar {
+  background-color: var(
+    --vscode-editorHoverWidget-statusBarBackground,
+    var(--mf-preview-code-editor-widget-background, var(--_mf-monaco-hover-background))
+  );
+}
+:where(.mf-preview-code-editor-dialog) .suggest-widget {
+  background-color: var(
+    --vscode-editorSuggestWidget-background,
+    var(--vscode-editorWidget-background, Canvas)
+  );
+  color: var(
+    --vscode-editorSuggestWidget-foreground,
+    var(--vscode-editorWidget-foreground, CanvasText)
+  );
+  border-color: var(
+    --vscode-editorSuggestWidget-border,
+    var(
+      --vscode-editorWidget-border,
+      var(--vscode-contrastBorder, GrayText)
+    )
+  );
+}

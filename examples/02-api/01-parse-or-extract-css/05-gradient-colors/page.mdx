@@ -16,6 +16,24 @@ import styles from "./GradientColors.css?raw";
 
 Gradients contain several independent colors inside a larger expression. Extracting them lets tooling inspect stops, build palettes, generate documentation, or let users edit individual colors without parsing the entire declaration manually.
 
+## Usage
+
+:::preview-code-editor[Extract gradient colors]{showOutput=true}
+
+```ts filename="example.ts"
+import { extractCssColors } from "@moyarich/css-color-parser";
+
+const gradient =
+  "linear-gradient(135deg, #635bff, oklch(72% 0.16 210), rgb(255 120 80 / 85%), rebeccapurple)";
+
+const colors = extractCssColors(gradient);
+console.log(colors);
+```
+
+:::
+
+Edit the gradient and run the example to inspect the extracted color matches.
+
 <ExamplePage {...frontmatter} files={[
   { name: "GradientColors.tsx", value: source, language: "typescript" },
   { name: "GradientColors.css", value: styles, language: "css" },

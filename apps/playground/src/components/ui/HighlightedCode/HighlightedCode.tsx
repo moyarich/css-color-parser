@@ -1,0 +1,119 @@
+import {
+  DEFAULT_LANGUAGE,
+  THEMES,
+  resolveLanguage,
+  sourceSegments,
+} from "./highlightedCodeUtils.js";
+export { previewLanguage } from "./highlightedCodeUtils.js";
+import { Fragment, type CSSProperties } from "react";
+import { createHighlighterCoreSync, type HighlighterCore } from "shiki/core";
+import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
+import tsx from "shiki/langs/tsx.mjs";
+import typescript from "shiki/langs/typescript.mjs";
+import javascript from "shiki/langs/javascript.mjs";
+import jsx from "shiki/langs/jsx.mjs";
+import css from "shiki/langs/css.mjs";
+import json from "shiki/langs/json.mjs";
+import html from "shiki/langs/html.mjs";
+import bash from "shiki/langs/bash.mjs";
+import markdown from "shiki/langs/markdown.mjs";
+import mdx from "shiki/langs/mdx.mjs";
+import yaml from "shiki/langs/yaml.mjs";
+import mermaid from "shiki/langs/mermaid.mjs";
+import lightTheme from "shiki/themes/github-light.mjs";
+import darkTheme from "shiki/themes/github-dark.mjs";
+
+import "./HighlightedCode.css";
+
+const DEFAULT_HIGHLIGHTER = /* @__PURE__ */ createHighlighterCoreSync({
+  engine: createJavaScriptRegexEngine(),
+  langs: [
+    tsx,
+    typescript,
+    javascript,
+    jsx,
+    css,
+    json,
+    html,
+    bash,
+    markdown,
+    mdx,
+    yaml,
+    mermaid,
+  ],
+  themes: [lightTheme, darkTheme],
+});
+
+/** Source text, grammar selection and optional reusable Shiki highlighter. */
+export interface HighlightedCodeProps {
+  code: string;
+  language?: string;
+  /** Optional pre-built highlighter; defaults to a shared lazy instance. */
+  highlighter?: HighlighterCore;
+}
+
+/**
+ * Highlight runtime source as escaped React text, preserving exact line endings.
+ * MDX raw style/script bodies use CSS/JavaScript grammars without executing code.
+ * Browser regression tests should assert computed token colors inside the body,
+ * not merely the presence of highlighted tags or token spans.
+ */
+export function HighlightedCode({
+  code,
+  language = DEFAULT_LANGUAGE,
+  highlighter = DEFAULT_HIGHLIGHTER,
+}: HighlightedCodeProps) {
+  const lang = resolveLanguage(language);
+
+  if (!highlighter.getLoadedLanguages().includes(lang)) {
+    return <code>{code}</code>;
+  }
+
+  const highlighted = sourceSegments(code, lang).map((segment) => {
+    const language = highlighter.getLoadedLanguages().includes(segment.lang)
+      ? segment.lang
+      : lang;
+    const { tokens } = highlighter.codeToTokens(segment.code, {
+      lang: language,
+      themes: THEMES,
+    });
+
+    // Shiki removes line endings from tokens. Restore the exact separators,
+    // including CRLF and a trailing newline before the next language segment.
+    const lineEndings = segment.code.match(/\r\n|\r|\n/g) ?? [];
+    return { tokens, lineEndings };
+  });
+
+  return (
+    <code className="mf-highlighted-code" data-moyaforge-highlighted-code="">
+      {highlighted.map(({ tokens, lineEndings }, segmentIndex) => (
+        <Fragment key={segmentIndex}>
+          {tokens.map((line, lineIndex) => (
+            <Fragment key={lineIndex}>
+              {lineIndex > 0 && lineEndings[lineIndex - 1]}
+              {line.map((token, tokenIndex) => (
+                <span
+                  key={tokenIndex}
+                  style={
+                    {
+                      "--shiki-light": token.htmlStyle?.color,
+                      "--shiki-dark": token.htmlStyle?.["--shiki-dark"],
+                      // Apply token colors directly so host documentation
+                      // code styles cannot override embedded CSS/JS grammar.
+                      // The public CSS token still takes precedence.
+                      color:
+                        "var(--mf-preview-syntax-color, light-dark(var(--shiki-light, inherit), var(--shiki-dark, inherit)))",
+                    } as CSSProperties
+                  }
+                >
+                  {token.content}
+                </span>
+              ))}
+            </Fragment>
+          ))}
+          {lineEndings.slice(Math.max(0, tokens.length - 1)).join("")}
+        </Fragment>
+      ))}
+    </code>
+  );
+}

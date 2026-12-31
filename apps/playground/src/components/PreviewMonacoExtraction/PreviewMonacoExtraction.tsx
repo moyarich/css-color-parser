@@ -1,9 +1,7 @@
 import { useRef, useState } from "react";
 import type { CssColorMatch } from "@moyarich/css-color-parser";
-import {
-  CssColorEditor,
-  extractMonacoCssColors,
-} from "@moyarich/css-color-parser-monaco";
+import { CssColorEditor } from "../../lib/CssColorEditor";
+import { extractMonacoCssColors } from "@moyarich/css-color-parser-monaco";
 import type { editor } from "monaco-editor";
 import { ColorMatchList } from "../ColorMatchList";
 import "./PreviewMonacoExtraction.css";

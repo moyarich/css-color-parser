@@ -1,0 +1,19 @@
+.mf-code-group {
+  --mf-code-group-background: var(--mr-code-group-background, white);
+  --mf-code-group-border: var(--mr-code-group-border, var(--line));
+  --mf-code-group-border-radius: var(--mr-code-group-radius, 10px);
+  --mf-code-group-active-color: var(--accent);
+  --mf-code-group-font-size: 13px;
+}
+.mf-code-block {
+  --mf-code-block-background: #fff;
+  --mf-code-block-border-color: var(--line);
+  --mf-code-block-font-size: 13px;
+}
+.mf-preview {
+  --mf-preview-background: #fff;
+  --mf-preview-border: var(--line);
+}
+.mf-tabs {
+  --mf-tabs-accent: var(--accent);
+}

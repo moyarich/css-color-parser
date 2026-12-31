@@ -7,7 +7,7 @@
 .code-editor {
   width: 100%;
 }
-.copy-button {
+.code-example .copy-button {
   --_mr-code-example-copy-background: var(--mr-code-example-copy-background, #fff);
   --_mr-code-example-copy-color: var(--mr-code-example-copy-color, #50566a);
   --_mr-code-example-copy-border: var(--mr-code-example-copy-border, #dcdfea);
@@ -19,13 +19,13 @@
   font-size: 11px;
   font-weight: 600;
 }
-.copy-button {
+.code-example .copy-button {
   position: absolute;
   z-index: 2;
   top: 10px;
   right: 10px;
 }
-.copy-button:hover {
+.code-example .copy-button:hover {
   background: #f1eefb;
   border-color: #bdb1e4;
 }
